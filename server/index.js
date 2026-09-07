@@ -45,6 +45,42 @@ app.get('/api/hello', (req, res) => {
   res.json({ message: 'hello, chewrock' })
 })
 
+// 클라이밍장 검색 (카카오 로컬 키워드 검색 중계)
+// 프론트에서 키를 노출하지 않도록 서버가 대신 카카오에 요청함
+app.get('/api/search-gym', async (req, res) => {
+  const query = (req.query.q || '').trim()
+  if (!query) return res.json({ gyms: [] })
+
+  const KAKAO_KEY = process.env.KAKAO_REST_KEY
+  if (!KAKAO_KEY) {
+    console.error('KAKAO_REST_KEY 환경변수가 설정되지 않았습니다')
+    return res.status(500).json({ gyms: [], error: 'no_key' })
+  }
+
+  try {
+    // "클라이밍" 키워드를 붙여 검색 정확도를 높임
+    const params = new URLSearchParams({ query: query + ' 클라이밍', size: '10' })
+    const url = `https://dapi.kakao.com/v2/local/search/keyword.json?${params.toString()}`
+    const r = await fetch(url, {
+      headers: { Authorization: `KakaoAK ${KAKAO_KEY}` }
+    })
+    if (!r.ok) {
+      console.error('카카오 API 오류:', r.status)
+      return res.status(502).json({ gyms: [], error: 'kakao_error' })
+    }
+    const data = await r.json()
+    // 필요한 필드만 추려서 반환 (이름, 주소, 도로명주소)
+    const gyms = (data.documents || []).map(d => ({
+      name: d.place_name,
+      address: d.road_address_name || d.address_name || '',
+    }))
+    res.json({ gyms })
+  } catch (e) {
+    console.error('검색 중계 실패:', e)
+    res.status(500).json({ gyms: [], error: 'server_error' })
+  }
+})
+
 app.listen(PORT, () => {
   console.log(`✅  Server running → http://localhost:${PORT}`)
 })
