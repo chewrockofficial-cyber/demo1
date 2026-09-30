@@ -76,7 +76,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .card-header-right .card-reward{flex:1.2;justify-content:center;height:24px;box-sizing:border-box;padding:2px 6px;white-space:nowrap}
 .card-reward{display:flex;align-items:center;gap:4px;background:#fff;border:1.5px solid #111;border-radius:0;padding:2px 6px}
 .card-reward-text{font-size:11px;color:#111}
-.card-photo{width:100%;height:100px;background:#f5f5f5;border-radius:0;margin-bottom:10px;display:flex;align-items:center;justify-content:center}
+.card-photo{position:relative;overflow:hidden;width:100%;height:100px;background:#f5f5f5;border-radius:0;margin-bottom:10px;display:flex;align-items:center;justify-content:center}
 .card-photo-empty{font-size:28px;opacity:0.4}
 .card-stats{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .card-stat{display:flex;align-items:center;justify-content:center;gap:4px;background:#f8f8f8;border:1.5px solid #111;border-radius:0;padding:0 6px;height:22px;box-sizing:border-box}
@@ -155,7 +155,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 #detailFavIcon{filter:grayscale(100%) opacity(0.4)}
 #detailFavIcon.active{filter:none}
 .detail-edit-btn img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
-.detail-photo{width:100%;height:160px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:48px;opacity:0.3;flex-shrink:0}
+.detail-photo{width:100%;height:160px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:48px;flex-shrink:0;position:relative;overflow:hidden}
 .detail-body{padding:20px;overflow-y:auto;flex:1}
 .detail-gym{font-size:12px;color:#111;margin-bottom:4px}
 .detail-date{font-size:12px;color:#bbb;margin-bottom:16px}
@@ -167,6 +167,28 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .detail-reward{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:0;font-size:12px}
 .detail-reward.chalk{background:#fff;border:1.5px solid #111;color:#111}
 .detail-reward.nabi{background:#fff;border:1.5px solid #111;color:#111}
+.media-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.media-tile{position:relative;aspect-ratio:1/1;border:1.5px solid #111;background:#f5f5f5;overflow:hidden}
+.media-tile img,.media-tile video{width:100%;height:100%;object-fit:cover;display:block}
+.media-tile .media-loading{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#bbb}
+.media-remove{position:absolute;top:0;right:0;width:20px;height:20px;background:#111;color:#fff;border:none;font-size:13px;line-height:1;cursor:pointer;padding:0}
+.media-badge{position:absolute;left:0;bottom:0;background:#111;color:#fff;font-size:10px;padding:1px 4px}
+.media-cover{position:absolute;left:0;top:0;background:#e65100;color:#fff;font-size:10px;padding:1px 4px}
+.media-add{aspect-ratio:1/1;border:2px dashed #ddd;background:#fafafa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:#bbb;font-size:11px}
+.media-add-plus{font-size:22px;color:#999;line-height:1}
+.media-count{margin-top:8px;font-size:12px;color:#888;text-align:right}
+.media-count b{color:#111;font-weight:400}
+.card-media-count{position:absolute;right:6px;bottom:6px;background:#111;color:#fff;font-size:11px;padding:2px 6px}
+.detail-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%}
+.detail-gallery::-webkit-scrollbar{height:0}
+.detail-gallery>*{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.detail-photo-idx{position:absolute;right:8px;bottom:8px;background:#111;color:#fff;font-size:11px;padding:2px 6px;pointer-events:none}
+.limit-backdrop{display:none;position:absolute;inset:0;background:rgba(0,0,0,0.5);z-index:300;align-items:center;justify-content:center}
+.limit-backdrop.show{display:flex}
+.limit-popup{background:#fff;border:2px solid #111;width:280px;padding:22px 18px 16px;text-align:center}
+.limit-popup-title{font-size:13px;color:#111;margin-bottom:8px;letter-spacing:0.5px}
+.limit-popup-msg{font-size:12px;color:#666;line-height:1.7;margin-bottom:16px}
+.limit-popup-btn{width:100%;padding:12px;background:#111;color:#fff;border:none;font-size:12px;cursor:pointer}
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:0;font-size:12px;z-index:999;white-space:nowrap;display:none;letter-spacing:0.5px}
 .toast.show{display:block}
 .bottomnav{background:#fff;border-top:1.5px solid #eee;display:flex;padding:14px 0 20px;flex-shrink:0}
@@ -221,11 +243,9 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
     <div class="modal-body">
       <div class="form-section">
         <div class="px form-label">사진 / 영상 <span style="color:#e23b3b">*필수</span></div>
-        <input type="file" id="inputPhotoFile" accept="image/*" style="display:none" onchange="handlePhotoSelect(event)">
-        <div class="photo-upload" id="photoUploadBox" onclick="document.getElementById('inputPhotoFile').click()">
-          <div class="photo-upload-icon">📷</div>
-          <div class="px photo-upload-text">탭해서 사진 추가</div>
-        </div>
+        <input type="file" id="inputPhotoFile" accept="image/*,video/*" multiple style="display:none" onchange="handlePhotoSelect(event)">
+        <div class="media-grid" id="mediaGrid"></div>
+        <div class="px media-count"><b id="mediaCountNum">0</b> / 20</div>
       </div>
       <div class="form-section">
         <div class="px form-label">클라이밍장</div>
@@ -285,6 +305,13 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
   </div>
 </div>
 
+<div class="limit-backdrop" id="limitPopup" onclick="closeLimitPopup()">
+  <div class="limit-popup" onclick="event.stopPropagation()">
+    <div class="px limit-popup-title">업로드 최대 개수 도달</div>
+    <div class="px limit-popup-msg">사진 / 영상은 최대 20개까지<br>업로드할 수 있어요.<br>추가하려면 기존 항목을 삭제해주세요.</div>
+    <button class="px limit-popup-btn" onclick="closeLimitPopup()">확인</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 </div>
 
@@ -373,7 +400,9 @@ const GRADE_COLORS=[
   {key:'brown', name:'갈색', hex:'#8a5a34'},
 ]
 let gradeCounts={}
-let selectedPhoto=null
+let selectedMedia=[]
+let mediaSeq=0
+const MAX_MEDIA=20
 let editingRecordId=null
 let currentDetailId=null
 let state={nabiStage:3,chalkCount:12,streakDays:3,todayRecorded:false,totalRecordCount:4,rewardHistory:[],records:[{id:1,date:'2026-06-29',gym:'더클라임 강남',routes:5,grades:{blue:3,red:2},memo:'오랜만에 오버행 성공! 손이 많이 까졌지만 뿌듯하다',cond:'😊 최고',duration:90,photo:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAACWCAIAAAAUvlBOAAABmklEQVR4nO3SQQ3AIADAQED1RCACqTOxhmS5U9BH57PPgK+t2wH8k7FIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi8QLn1EC0KyOiEgAAAAASUVORK5CYII=',chalkReward:1,nabiGrew:true},{id:2,date:'2026-06-27',gym:'볼더링 클럽 홍대',routes:3,grades:{yellow:2,green:1},memo:'처음 와봤는데 홀드가 신선해서 좋았음',cond:'🙂 좋음',duration:60,photo:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAACWCAIAAAAUvlBOAAABmklEQVR4nO3SQQ3AIADAQED1RCACqTOxhmS5U9BH59nPgK+t2wH8k7FIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi8QLn6EC0ILWFdsAAAAASUVORK5CYII=',chalkReward:0,nabiGrew:true},{id:3,date:'2026-06-25',gym:'클라이밍 파크 강남',routes:8,grades:{red:5,black:3},memo:'친구랑 같이 와서 더 재밌었다. 5번 루트 드디어 완등!',cond:'😊 최고',duration:120,photo:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAACWCAIAAAAUvlBOAAABmklEQVR4nO3SQQ3AIADAQED1RCACqTOxhmS5U9BH5z7PgK+t2wH8k7FIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi8QLn40C0BXnTL8AAAAASUVORK5CYII=',chalkReward:1,nabiGrew:false}]}
@@ -418,7 +447,7 @@ function renderFeed(){
           ${r.chalkReward>0?`<div class="card-reward"><img src="${ICON_CHALK}" style="width:15px;height:auto;image-rendering:pixelated;vertical-align:middle"><span class="px card-reward-text">+${r.chalkReward}꼬집</span></div>`:''}
         </div>
       </div>
-      <div class="card-photo">${r.photo?`<img src="${r.photo}" style="width:100%;height:100%;object-fit:cover">`:`<div class="card-photo-empty">📷</div>`}</div>
+      <div class="card-photo">${getMedia(r).length?mediaEl(getMedia(r)[0],'style="width:100%;height:100%;object-fit:cover"')+(getMedia(r).length>1?`<div class="px card-media-count">+${getMedia(r).length-1}</div>`:''):`<div class="card-photo-empty">📷</div>`}</div>
       <div class="card-stats">
         ${gradeChipsHtml(r.grades)||(r.diff?`<div class="card-stat"><span>📊</span><span class="px card-stat-text">${r.diff}</span></div>`:'')}
         ${r.cond?`<div class="card-stat"><span class="px card-stat-text">${r.cond}</span></div>`:''}
@@ -456,7 +485,8 @@ function openWriteModal(){
   document.getElementById('modalTitleText').textContent='기록 업로드'
   document.getElementById('btnSaveText').textContent='기록 저장하기'
   gradeCounts={}
-  selectedPhoto=null
+  selectedMedia=[]
+  renderMediaGrid()
   renderGradeGrid()
   document.getElementById('inputGym').value=''
   document.getElementById('inputMemo').value=''
@@ -464,20 +494,66 @@ function openWriteModal(){
   document.getElementById('inputCond').value=''
   document.getElementById('inputDur').value=''
   document.getElementById('inputPhotoFile').value=''
-  document.getElementById('photoUploadBox').innerHTML='<div class="photo-upload-icon">📷</div><div class="px photo-upload-text">탭해서 사진 추가</div>'
   document.getElementById('optionalSection').classList.remove('show')
   document.getElementById('optToggleIcon').textContent='▶'
   document.getElementById('writeModalBackdrop').classList.add('show')
 }
+function getMedia(r){
+  if(r.media&&r.media.length) return r.media
+  return r.photo?[{type:'image',src:r.photo}]:[]
+}
+function mediaEl(m,extra){
+  extra=extra||''
+  return m.type==='video'
+    ?`<video src="${m.src}#t=0.1" muted playsinline preload="metadata" ${extra}></video>`
+    :`<img src="${m.src}" ${extra}>`
+}
+function showLimitPopup(){document.getElementById('limitPopup').classList.add('show')}
+function closeLimitPopup(){document.getElementById('limitPopup').classList.remove('show')}
+function openMediaPicker(){
+  if(selectedMedia.length>=MAX_MEDIA){showLimitPopup();return}
+  document.getElementById('inputPhotoFile').click()
+}
 function handlePhotoSelect(e){
-  const file=e.target.files[0]
-  if(!file) return
-  const reader=new FileReader()
-  reader.onload=function(ev){
-    selectedPhoto=ev.target.result
-    document.getElementById('photoUploadBox').innerHTML=`<img src="${selectedPhoto}" style="width:100%;height:100%;object-fit:cover">`
+  const files=Array.from(e.target.files||[]).filter(f=>f.type.startsWith('image/')||f.type.startsWith('video/'))
+  e.target.value=''
+  if(!files.length) return
+  const remain=Math.max(0,MAX_MEDIA-selectedMedia.length)
+  const accepted=files.slice(0,remain)
+  const overflow=files.length>remain
+  accepted.forEach(file=>{
+    const isVideo=file.type.startsWith('video/')
+    const item={id:++mediaSeq,type:isVideo?'video':'image',src:null}
+    selectedMedia.push(item)
+    if(isVideo){
+      item.src=URL.createObjectURL(file)
+    }else{
+      const reader=new FileReader()
+      reader.onload=ev=>{item.src=ev.target.result;renderMediaGrid()}
+      reader.onerror=()=>{selectedMedia=selectedMedia.filter(m=>m.id!==item.id);renderMediaGrid()}
+      reader.readAsDataURL(file)
+    }
+  })
+  renderMediaGrid()
+  if(overflow) showLimitPopup()
+}
+function removeMedia(id){
+  selectedMedia=selectedMedia.filter(m=>m.id!==id)
+  renderMediaGrid()
+}
+function renderMediaGrid(){
+  const grid=document.getElementById('mediaGrid')
+  let html=selectedMedia.map((m,i)=>`<div class="media-tile">
+    ${m.src?mediaEl(m):'<div class="media-loading">...</div>'}
+    ${i===0?'<div class="px media-cover">대표</div>':''}
+    ${m.type==='video'?'<div class="px media-badge">▶ 영상</div>':''}
+    <button class="media-remove" onclick="event.stopPropagation();removeMedia(${m.id})">×</button>
+  </div>`).join('')
+  if(selectedMedia.length<MAX_MEDIA){
+    html+=`<div class="media-add" onclick="openMediaPicker()"><div class="media-add-plus">+</div><div class="px">추가</div></div>`
   }
-  reader.readAsDataURL(file)
+  grid.innerHTML=html
+  document.getElementById('mediaCountNum').textContent=selectedMedia.length
 }
 function closeWriteModal(e){if(e&&e.target!==document.getElementById('writeModalBackdrop'))return;document.getElementById('writeModalBackdrop').classList.remove('show')}
 // 색깔별 개수 그리드 렌더링
@@ -517,7 +593,10 @@ function saveRecord(){
   const memo=document.getElementById('inputMemo').value.trim()
   const cond=document.getElementById('inputCond').value
   const dur=parseInt(document.getElementById('inputDur').value)||0
-  if(!selectedPhoto){alert('사진을 추가해주세요! 사진이 있어야 기록을 업로드할 수 있어요 📸');return}
+  if(selectedMedia.some(m=>!m.src)){alert('사진/영상을 불러오는 중이에요. 잠시 후 다시 시도해주세요!');return}
+  if(!selectedMedia.length){alert('사진이나 영상을 1개 이상 추가해주세요! 📸');return}
+  const media=selectedMedia.map(m=>({type:m.type,src:m.src}))
+  const photo=media[0].type==='image'?media[0].src:null
   if(!gym){alert('클라이밍장 이름을 입력해주세요!');return}
   if(!date){alert('날짜를 입력해주세요!');return}
   const grades={...gradeCounts}
@@ -526,7 +605,7 @@ function saveRecord(){
   if(editingRecordId){
     const existing=state.records.find(r=>r.id===editingRecordId)
     if(existing){
-      Object.assign(existing,{gym,date,routes,grades,memo,cond,duration:dur,photo:selectedPhoto})
+      Object.assign(existing,{gym,date,routes,grades,memo,cond,duration:dur,photo,media})
     }
     document.getElementById('writeModalBackdrop').classList.remove('show')
     editingRecordId=null
@@ -539,7 +618,7 @@ function saveRecord(){
   let nabiGrew=false
   if(isToday&&!state.todayRecorded&&state.nabiStage<5){state.nabiStage++;state.todayRecorded=true;nabiGrew=true}
   state.totalRecordCount++
-  const r={id:Date.now(),date,gym,routes,grades,memo,cond,duration:dur,photo:selectedPhoto,chalkReward:0,nabiGrew}
+  const r={id:Date.now(),date,gym,routes,grades,memo,cond,duration:dur,photo,media,chalkReward:0,nabiGrew}
   for(const m of[5,10,20]){if(state.totalRecordCount===m&&!state.rewardHistory.includes('total_record_'+m)){state.chalkCount++;r.chalkReward=1;state.rewardHistory.push('total_record_'+m);break}}
   state.records.unshift(r)
   document.getElementById('writeModalBackdrop').classList.remove('show')
@@ -557,11 +636,18 @@ function openDetailModal(id){
   favIcon.classList.toggle('active', !!r.favorite)
   document.getElementById('detailGym').textContent=r.gym
   document.getElementById('detailDate').textContent=r.date
-  document.getElementById('detailPhoto').innerHTML=r.photo?`<img src="${r.photo}" style="width:100%;height:100%;object-fit:cover">`:'🧗'
+  const dm=getMedia(r)
+  document.getElementById('detailPhoto').innerHTML=dm.length
+    ?`<div class="detail-gallery" onscroll="updateGalleryIdx(this)">${dm.map(m=>mediaEl(m,m.type==='video'?'controls':'')).join('')}</div>${dm.length>1?`<div class="px detail-photo-idx" id="detailPhotoIdx">1 / ${dm.length}</div>`:''}`
+    :'<span style="opacity:0.3">🧗</span>'
   document.getElementById('detailStats').innerHTML=`${gradeChipsHtml(r.grades)||(r.diff?`<div class="detail-stat"><span>📊</span><span class="px detail-stat-text">${r.diff}</span></div>`:'')} ${r.cond?`<div class="detail-stat"><span class="px detail-stat-text">${r.cond}</span></div>`:''} ${r.duration?`<div class="detail-stat"><span>⏱</span><span class="px detail-stat-text">${r.duration}분</span></div>`:''}`
   document.getElementById('detailMemo').textContent=r.memo||'메모 없음'
   document.getElementById('detailRewards').innerHTML=`${r.chalkReward>0?`<div class="detail-reward chalk"><img src="${ICON_CHALK}" style="width:15px;height:auto;image-rendering:pixelated;vertical-align:middle"> +${r.chalkReward}꼬집 획득</div>`:''}${r.nabiGrew?`<div class="detail-reward nabi">나비 성장</div>`:''}`
   document.getElementById('detailModalBackdrop').classList.add('show')
+}
+function updateGalleryIdx(el){
+  const idx=document.getElementById('detailPhotoIdx');if(!idx)return
+  idx.textContent=(Math.round(el.scrollLeft/el.clientWidth)+1)+' / '+el.children.length
 }
 function closeDetailModal(e){if(e&&e.target!==document.getElementById('detailModalBackdrop'))return;document.getElementById('detailModalBackdrop').classList.remove('show')}
 function toggleFavoriteRecord(){
@@ -578,7 +664,8 @@ function openEditModal(){
   document.getElementById('detailModalBackdrop').classList.remove('show')
   editingRecordId=r.id
   gradeCounts={...r.grades}
-  selectedPhoto=r.photo
+  selectedMedia=getMedia(r).map(m=>({id:++mediaSeq,type:m.type,src:m.src}))
+  renderMediaGrid()
   renderGradeGrid()
   document.getElementById('inputGym').value=r.gym
   document.getElementById('inputDate').value=r.date
@@ -590,7 +677,6 @@ function openEditModal(){
     document.getElementById('optToggleIcon').textContent='▼'
   }
   document.getElementById('inputPhotoFile').value=''
-  document.getElementById('photoUploadBox').innerHTML=r.photo?`<img src="${r.photo}" style="width:100%;height:100%;object-fit:cover">`:'<div class="photo-upload-icon">📷</div><div class="px photo-upload-text">탭해서 사진 추가</div>'
   document.getElementById('modalTitleText').textContent='기록 수정'
   document.getElementById('btnSaveText').textContent='수정 완료'
   document.getElementById('writeModalBackdrop').classList.add('show')
