@@ -1,9 +1,9 @@
 import { Router } from 'express'
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
+import { JWT_SECRET } from '../config.js'
 
 const router = Router()
-const JWT_SECRET = process.env.JWT_SECRET || 'chewrock-secret-key'
 
 router.post('/register', async (req, res) => {
   const { email, password, nickname } = req.body

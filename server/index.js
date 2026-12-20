@@ -1,45 +1,22 @@
 import express from 'express'
 import { join, dirname } from 'path'
 import { fileURLToPath } from 'url'
-import Database from 'better-sqlite3'
+import db from './db.js'
+import { PORT, UPLOAD_DIR } from './config.js'
 import authRouter from './routes/auth.js'
+import recordsRouter from './routes/records.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const app = express()
-const PORT = 3000
-
-const db = new Database(join(__dirname, 'db.sqlite'))
-
-db.exec(`
-  CREATE TABLE IF NOT EXISTS users (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    email       TEXT    UNIQUE NOT NULL,
-    password    TEXT    NOT NULL,
-    nickname    TEXT    NOT NULL,
-    profile_img TEXT,
-    created_at  TEXT    NOT NULL
-  );
-  CREATE TABLE IF NOT EXISTS records (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id     INTEGER NOT NULL,
-    gym_name    TEXT    NOT NULL,
-    route_name  TEXT,
-    color       TEXT,
-    grade       TEXT,
-    result      TEXT    NOT NULL,
-    memo        TEXT,
-    photo_url   TEXT,
-    climbed_at  TEXT    NOT NULL,
-    created_at  TEXT    NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES users(id)
-  );
-`)
 
 app.use(express.json())
 app.use(express.static(join(__dirname, 'public')))
+// 기록에 올린 사진/영상. 파일 이름이 무작위라 주소를 아는 사람만 볼 수 있음 (로그인 확인은 아직 없음)
+app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d', immutable: true }))
 app.locals.db = db
 
 app.use('/api/auth', authRouter)
+app.use('/api/records', recordsRouter)
 
 app.get('/api/hello', (req, res) => {
   res.json({ message: 'hello, chewrock' })
@@ -79,6 +56,12 @@ app.get('/api/search-gym', async (req, res) => {
     console.error('검색 중계 실패:', e)
     res.status(500).json({ gyms: [], error: 'server_error' })
   }
+})
+
+// 처리 못 한 오류는 여기서 500 으로 응답 (서버가 죽지 않도록)
+app.use((err, req, res, next) => {
+  console.error(err)
+  res.status(500).json({ error: '서버에 문제가 생겼어요. 잠시 후 다시 시도해주세요.' })
 })
 
 app.listen(PORT, () => {
