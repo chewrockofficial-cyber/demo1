@@ -405,14 +405,51 @@ let mediaSeq=0
 const MAX_MEDIA=20
 let editingRecordId=null
 let currentDetailId=null
-let state={nabiStage:3,chalkCount:12,streakDays:3,todayRecorded:false,totalRecordCount:4,rewardHistory:[],records:[{id:1,date:'2026-06-29',gym:'더클라임 강남',routes:5,grades:{blue:3,red:2},memo:'오랜만에 오버행 성공! 손이 많이 까졌지만 뿌듯하다',cond:'😊 최고',duration:90,photo:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAACWCAIAAAAUvlBOAAABmklEQVR4nO3SQQ3AIADAQED1RCACqTOxhmS5U9BH57PPgK+t2wH8k7FIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi8QLn1EC0KyOiEgAAAAASUVORK5CYII=',chalkReward:1,nabiGrew:true},{id:2,date:'2026-06-27',gym:'볼더링 클럽 홍대',routes:3,grades:{yellow:2,green:1},memo:'처음 와봤는데 홀드가 신선해서 좋았음',cond:'🙂 좋음',duration:60,photo:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAACWCAIAAAAUvlBOAAABmklEQVR4nO3SQQ3AIADAQED1RCACqTOxhmS5U9BH59nPgK+t2wH8k7FIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi8QLn6EC0ILWFdsAAAAASUVORK5CYII=',chalkReward:0,nabiGrew:true},{id:3,date:'2026-06-25',gym:'클라이밍 파크 강남',routes:8,grades:{red:5,black:3},memo:'친구랑 같이 와서 더 재밌었다. 5번 루트 드디어 완등!',cond:'😊 최고',duration:120,photo:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAACWCAIAAAAUvlBOAAABmklEQVR4nO3SQQ3AIADAQED1RCACqTOxhmS5U9BH5z7PgK+t2wH8k7FIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi4SxSBiLhLFIGIuEsUgYi8QLn40C0BXnTL8AAAAASUVORK5CYII=',chalkReward:1,nabiGrew:false}]}
+// 서버(/api/records)에서 불러온 값으로 채워짐
+let state={nabiStage:1,chalkCount:0,todayRecorded:false,totalRecordCount:0,records:[]}
 let routeCount=0,currentView='feed',selectedCalDate=null,calYear=2026,calMonth=7
 
-function init(){
+// ── 서버 연동 ──────────────────────────────────────────
+// 로그인 토큰은 login.html 이 localStorage 'token' 에 저장함
+function goLogin(){
+  localStorage.removeItem('token')
+  location.href='/login.html'
+}
+async function api(path,opts){
+  opts=opts||{}
+  const token=localStorage.getItem('token')
+  if(!token){goLogin();throw new Error('로그인이 필요해요.')}
+  const headers=Object.assign({Authorization:'Bearer '+token},opts.headers||{})
+  const res=await fetch(path,Object.assign({},opts,{headers}))
+  if(res.status===401){goLogin();throw new Error('로그인이 필요해요.')}
+  const data=await res.json().catch(()=>({}))
+  if(!res.ok) throw new Error(data.error||'서버와 연결하지 못했어요. 잠시 후 다시 시도해주세요.')
+  return data
+}
+function applyStats(s){
+  if(!s) return
+  state.chalkCount=s.chalkCount
+  state.nabiStage=s.nabiStage
+  state.totalRecordCount=s.totalRecordCount
+  state.todayRecorded=s.todayRecorded
+}
+// 사용자가 입력한 글자를 화면 HTML 에 넣을 때 태그로 해석되지 않게 바꿈
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+async function init(){
+  if(!localStorage.getItem('token')){goLogin();return}
+  const now=new Date();calYear=now.getFullYear();calMonth=now.getMonth()+1
   document.getElementById('inputDate').value=todayStr()
   updateHeader();renderFeed();renderCalendar()
+  try{
+    const data=await api('/api/records')
+    state.records=data.records
+    applyStats(data.stats)
+    updateHeader();renderFeed();renderCalendar()
+  }catch(e){showToast(e.message)}
 }
-function todayStr(){return new Date().toISOString().split('T')[0]}
+// 기기 시간대 기준 오늘 날짜 (toISOString 은 UTC 라서 한국 오전 9시 전에는 어제 날짜가 나옴)
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function updateHeader(){
   document.getElementById('chalkText').textContent=state.chalkCount+'꼬집'
   applyChalkIcon(state.chalkCount, document.getElementById('chalkIcon'))
@@ -441,7 +478,7 @@ function renderFeed(){
   el.innerHTML=sortedRecords.map(r=>`
     <div class="record-card" onclick="openDetailModal(${r.id})">
       <div class="card-header">
-        <div><div class="px card-date">${r.date}</div><div class="card-gym">${r.favorite?`<img src="${ICON_FAVORITE}" alt="즐겨찾기" style="width:13px;height:13px;vertical-align:-2px;margin-right:3px;image-rendering:pixelated">`:''}${r.gym}</div></div>
+        <div><div class="px card-date">${r.date}</div><div class="card-gym">${r.favorite?`<img src="${ICON_FAVORITE}" alt="즐겨찾기" style="width:13px;height:13px;vertical-align:-2px;margin-right:3px;image-rendering:pixelated">`:''}${esc(r.gym)}</div></div>
         <div class="card-header-right">
           ${r.nabiGrew?`<div class="nabi-grow-badge"><span class="px nabi-grow-text">나비 성장</span></div>`:''}
           ${r.chalkReward>0?`<div class="card-reward"><img src="${ICON_CHALK}" style="width:15px;height:auto;image-rendering:pixelated;vertical-align:middle"><span class="px card-reward-text">+${r.chalkReward}꼬집</span></div>`:''}
@@ -450,7 +487,7 @@ function renderFeed(){
       <div class="card-photo">${getMedia(r).length?mediaEl(getMedia(r)[0],'style="width:100%;height:100%;object-fit:cover"')+(getMedia(r).length>1?`<div class="px card-media-count">+${getMedia(r).length-1}</div>`:''):`<div class="card-photo-empty">📷</div>`}</div>
       <div class="card-stats">
         ${gradeChipsHtml(r.grades)||(r.diff?`<div class="card-stat"><span>📊</span><span class="px card-stat-text">${r.diff}</span></div>`:'')}
-        ${r.cond?`<div class="card-stat"><span class="px card-stat-text">${r.cond}</span></div>`:''}
+        ${r.cond?`<div class="card-stat"><span class="px card-stat-text">${esc(r.cond)}</span></div>`:''}
         ${r.duration?`<div class="card-stat"><span>⏱</span><span class="px card-stat-text">${r.duration}분</span></div>`:''}
       </div>
     </div>`).join('')
@@ -473,7 +510,7 @@ function renderCalendar(){
   if(selectedCalDate){
     const dr=state.records.filter(r=>r.date===selectedCalDate)
     sel=dr.length
-      ?`<div class="cal-selected-records"><div class="px cal-selected-title">${selectedCalDate} 기록 ${dr.length}개</div>${dr.map(r=>`<div class="cal-record-item" onclick="openDetailModal(${r.id})"><span style="font-size:18px">🧗</span><div><div class="cal-record-gym">${r.gym}</div>${gradeChipsHtml(r.grades)||(r.diff?`<div class="px cal-record-sub">${r.diff}</div>`:'')}</div></div>`).join('')}</div>`
+      ?`<div class="cal-selected-records"><div class="px cal-selected-title">${selectedCalDate} 기록 ${dr.length}개</div>${dr.map(r=>`<div class="cal-record-item" onclick="openDetailModal(${r.id})"><span style="font-size:18px">🧗</span><div><div class="cal-record-gym">${esc(r.gym)}</div>${gradeChipsHtml(r.grades)||(r.diff?`<div class="px cal-record-sub">${r.diff}</div>`:'')}</div></div>`).join('')}</div>`
       :`<div class="cal-selected-records"><div class="px cal-empty">이 날은 기록이 없어요</div></div>`
   }
   el.innerHTML=`<div class="calendar-wrap"><div class="cal-header"><button class="px cal-nav" onclick="changeMonth(-1)">◀</button><div class="px cal-month">${calYear}. ${monthNames[calMonth-1]}</div><button class="px cal-nav" onclick="changeMonth(1)">▶</button></div><div class="cal-grid">${dayLabels.map(d=>`<div class="px cal-day-label">${d}</div>`).join('')}${days}</div>${sel}</div>`
@@ -521,18 +558,10 @@ function handlePhotoSelect(e){
   const remain=Math.max(0,MAX_MEDIA-selectedMedia.length)
   const accepted=files.slice(0,remain)
   const overflow=files.length>remain
+  // 새로 고른 파일은 file 을 들고 있다가 저장할 때 서버로 올림 (미리보기는 임시 주소로)
   accepted.forEach(file=>{
     const isVideo=file.type.startsWith('video/')
-    const item={id:++mediaSeq,type:isVideo?'video':'image',src:null}
-    selectedMedia.push(item)
-    if(isVideo){
-      item.src=URL.createObjectURL(file)
-    }else{
-      const reader=new FileReader()
-      reader.onload=ev=>{item.src=ev.target.result;renderMediaGrid()}
-      reader.onerror=()=>{selectedMedia=selectedMedia.filter(m=>m.id!==item.id);renderMediaGrid()}
-      reader.readAsDataURL(file)
-    }
+    selectedMedia.push({id:++mediaSeq,type:isVideo?'video':'image',src:URL.createObjectURL(file),file})
   })
   renderMediaGrid()
   if(overflow) showLimitPopup()
@@ -587,45 +616,62 @@ function gradeChipsHtml(grades){
   return `<div class="grade-chips">${entries.map(c=>`<div class="grade-chip"><div class="grade-chip-dot" style="background:${c.hex}"></div><span class="grade-chip-num">${grades[c.key]}</span></div>`).join('')}</div>`
 }
 function toggleOptional(){const s=document.getElementById('optionalSection');const show=!s.classList.contains('show');s.classList.toggle('show',show);document.getElementById('optToggleIcon').textContent=show?'▼':'▶'}
-function saveRecord(){
+let saving=false
+async function saveRecord(){
+  if(saving) return
   const gym=document.getElementById('inputGym').value.trim()
   const date=document.getElementById('inputDate').value
   const memo=document.getElementById('inputMemo').value.trim()
   const cond=document.getElementById('inputCond').value
   const dur=parseInt(document.getElementById('inputDur').value)||0
-  if(selectedMedia.some(m=>!m.src)){alert('사진/영상을 불러오는 중이에요. 잠시 후 다시 시도해주세요!');return}
   if(!selectedMedia.length){alert('사진이나 영상을 1개 이상 추가해주세요! 📸');return}
-  const media=selectedMedia.map(m=>({type:m.type,src:m.src}))
-  const photo=media[0].type==='image'?media[0].src:null
   if(!gym){alert('클라이밍장 이름을 입력해주세요!');return}
   if(!date){alert('날짜를 입력해주세요!');return}
-  const grades={...gradeCounts}
-  const routes=gradeTotalCount()
 
-  if(editingRecordId){
-    const existing=state.records.find(r=>r.id===editingRecordId)
-    if(existing){
-      Object.assign(existing,{gym,date,routes,grades,memo,cond,duration:dur,photo,media})
+  // 서버로 보낼 내용: 글자 정보 + 새로 고른 파일. 수정일 때는 사진 순서(mediaOrder)도 보냄
+  const form=new FormData()
+  form.append('gym',gym)
+  form.append('date',date)
+  form.append('grades',JSON.stringify(gradeCounts))
+  form.append('memo',memo)
+  form.append('cond',cond)
+  form.append('duration',String(dur))
+  const order=[]
+  let newIdx=0
+  selectedMedia.forEach(m=>{
+    if(m.file){form.append('media',m.file);order.push({new:newIdx++})}
+    else order.push({existing:m.mediaId})
+  })
+  const isEdit=!!editingRecordId
+  if(isEdit) form.append('mediaOrder',JSON.stringify(order))
+
+  saving=true
+  const btnText=document.getElementById('btnSaveText')
+  const prevText=btnText.textContent
+  btnText.textContent='저장 중...'
+  try{
+    const data=await api(isEdit?'/api/records/'+editingRecordId:'/api/records',{method:isEdit?'PUT':'POST',body:form})
+    applyStats(data.stats)
+    if(isEdit){
+      state.records=state.records.map(r=>r.id===data.record.id?data.record:r)
+    }else{
+      state.records.unshift(data.record)
     }
+    selectedMedia.forEach(m=>{if(m.file)URL.revokeObjectURL(m.src)})
     document.getElementById('writeModalBackdrop').classList.remove('show')
     editingRecordId=null
-    showToast('✏️ 기록이 수정됐어요!')
+    const r=data.record
+    if(isEdit) showToast('✏️ 기록이 수정됐어요!')
+    else if(r.chalkReward>0) showToast('<img src="'+ICON_CHALK+'" style="width:16px;height:auto;image-rendering:pixelated;vertical-align:middle"> +'+r.chalkReward+'꼬집을 획득했어요!',true)
+    else if(r.nabiGrew) showToast('🐱 나비가 한 단계 성장했어요!')
+    else showToast('🎉 오늘의 클라이밍이 저장됐어요!')
     updateHeader();renderFeed();renderCalendar()
-    return
+  }catch(e){
+    alert(e.message)
+  }finally{
+    saving=false
+    btnText.textContent=prevText
   }
-
-  const isToday=date===todayStr()
-  let nabiGrew=false
-  if(isToday&&!state.todayRecorded&&state.nabiStage<5){state.nabiStage++;state.todayRecorded=true;nabiGrew=true}
-  state.totalRecordCount++
-  const r={id:Date.now(),date,gym,routes,grades,memo,cond,duration:dur,photo,media,chalkReward:0,nabiGrew}
-  for(const m of[5,10,20]){if(state.totalRecordCount===m&&!state.rewardHistory.includes('total_record_'+m)){state.chalkCount++;r.chalkReward=1;state.rewardHistory.push('total_record_'+m);break}}
-  state.records.unshift(r)
-  document.getElementById('writeModalBackdrop').classList.remove('show')
-  let msg='🎉 오늘의 클라이밍이 저장됐어요!'
-  if(nabiGrew) msg='🐱 나비가 한 단계 성장했어요!'
-  if(r.chalkReward>0) msg='<img src="'+ICON_CHALK+'" style="width:16px;height:auto;image-rendering:pixelated;vertical-align:middle"> +1꼬집을 획득했어요!'
-  showToast(msg);updateHeader();renderFeed();renderCalendar()
 }
 function openDetailModal(id){
   const r=state.records.find(r=>r.id===id);if(!r)return
@@ -640,7 +686,7 @@ function openDetailModal(id){
   document.getElementById('detailPhoto').innerHTML=dm.length
     ?`<div class="detail-gallery" onscroll="updateGalleryIdx(this)">${dm.map(m=>mediaEl(m,m.type==='video'?'controls':'')).join('')}</div>${dm.length>1?`<div class="px detail-photo-idx" id="detailPhotoIdx">1 / ${dm.length}</div>`:''}`
     :'<span style="opacity:0.3">🧗</span>'
-  document.getElementById('detailStats').innerHTML=`${gradeChipsHtml(r.grades)||(r.diff?`<div class="detail-stat"><span>📊</span><span class="px detail-stat-text">${r.diff}</span></div>`:'')} ${r.cond?`<div class="detail-stat"><span class="px detail-stat-text">${r.cond}</span></div>`:''} ${r.duration?`<div class="detail-stat"><span>⏱</span><span class="px detail-stat-text">${r.duration}분</span></div>`:''}`
+  document.getElementById('detailStats').innerHTML=`${gradeChipsHtml(r.grades)||(r.diff?`<div class="detail-stat"><span>📊</span><span class="px detail-stat-text">${r.diff}</span></div>`:'')} ${r.cond?`<div class="detail-stat"><span class="px detail-stat-text">${esc(r.cond)}</span></div>`:''} ${r.duration?`<div class="detail-stat"><span>⏱</span><span class="px detail-stat-text">${r.duration}분</span></div>`:''}`
   document.getElementById('detailMemo').textContent=r.memo||'메모 없음'
   document.getElementById('detailRewards').innerHTML=`${r.chalkReward>0?`<div class="detail-reward chalk"><img src="${ICON_CHALK}" style="width:15px;height:auto;image-rendering:pixelated;vertical-align:middle"> +${r.chalkReward}꼬집 획득</div>`:''}${r.nabiGrew?`<div class="detail-reward nabi">나비 성장</div>`:''}`
   document.getElementById('detailModalBackdrop').classList.add('show')
@@ -650,10 +696,16 @@ function updateGalleryIdx(el){
   idx.textContent=(Math.round(el.scrollLeft/el.clientWidth)+1)+' / '+el.children.length
 }
 function closeDetailModal(e){if(e&&e.target!==document.getElementById('detailModalBackdrop'))return;document.getElementById('detailModalBackdrop').classList.remove('show')}
-function toggleFavoriteRecord(){
+async function toggleFavoriteRecord(){
   const r=state.records.find(r=>r.id===currentDetailId);if(!r)return
-  r.favorite=!r.favorite
-  if(r.favorite) r.favoritedAt=Date.now()
+  try{
+    const data=await api('/api/records/'+r.id+'/favorite',{
+      method:'PATCH',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({favorite:!r.favorite})
+    })
+    Object.assign(r,data.record)
+  }catch(e){showToast(e.message);return}
   const favIcon=document.getElementById('detailFavIcon')
   favIcon.classList.toggle('active', r.favorite)
   showToast(r.favorite?'⭐ 즐겨찾기에 추가했어요':'즐겨찾기를 해제했어요')
@@ -664,7 +716,8 @@ function openEditModal(){
   document.getElementById('detailModalBackdrop').classList.remove('show')
   editingRecordId=r.id
   gradeCounts={...r.grades}
-  selectedMedia=getMedia(r).map(m=>({id:++mediaSeq,type:m.type,src:m.src}))
+  // 이미 서버에 있는 사진은 mediaId 로 구분 (저장할 때 "유지"로 보냄)
+  selectedMedia=getMedia(r).map(m=>({id:++mediaSeq,type:m.type,src:m.src,mediaId:m.id}))
   renderMediaGrid()
   renderGradeGrid()
   document.getElementById('inputGym').value=r.gym
@@ -681,7 +734,8 @@ function openEditModal(){
   document.getElementById('btnSaveText').textContent='수정 완료'
   document.getElementById('writeModalBackdrop').classList.add('show')
 }
-function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+// isHtml: 쵸크 아이콘처럼 우리가 만든 HTML 을 보여줄 때만 true (서버/사용자 글자는 항상 false)
+function showToast(msg,isHtml){const t=document.getElementById('toast');if(isHtml)t.innerHTML=msg;else t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
 init()
 </script>
 </body>
