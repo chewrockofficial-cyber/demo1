@@ -315,6 +315,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 <div class="toast" id="toast"></div>
 </div>
 
+<script src="/env.js"></script>
 <script>
 // ── 클라이밍장 자동완성 (카카오 검색, 서버 중계) ──────────
 // searchGyms가 서버 /api/search-gym 을 호출 → 카카오 실시간 검색 결과
@@ -336,7 +337,7 @@ async function fetchGyms(q) {
   dd.innerHTML = `<div class="gym-dropdown-msg">검색 중...</div>`
   dd.classList.add('show')
   try {
-    const res = await fetch(`/api/search-gym?q=${encodeURIComponent(q)}`)
+    const res = await fetch(apiUrl(`/api/search-gym?q=${encodeURIComponent(q)}`))
     const data = await res.json()
     renderGymOptions(data.gyms || [])
   } catch (e) {
@@ -420,7 +421,7 @@ async function api(path,opts){
   const token=localStorage.getItem('token')
   if(!token){goLogin();throw new Error('로그인이 필요해요.')}
   const headers=Object.assign({Authorization:'Bearer '+token},opts.headers||{})
-  const res=await fetch(path,Object.assign({},opts,{headers}))
+  const res=await fetch(apiUrl(path),Object.assign({},opts,{headers}))
   if(res.status===401){goLogin();throw new Error('로그인이 필요해요.')}
   const data=await res.json().catch(()=>({}))
   if(!res.ok) throw new Error(data.error||'서버와 연결하지 못했어요. 잠시 후 다시 시도해주세요.')
@@ -541,6 +542,8 @@ function getMedia(r){
 }
 function mediaEl(m,extra){
   extra=extra||''
+  // 서버에 저장된 사진(/uploads/...)은 앱에서 열 때 서버 주소를 앞에 붙임
+  if(m.src&&m.src.startsWith('/uploads/')) m={...m,src:apiUrl(m.src)}
   return m.type==='video'
     ?`<video src="${m.src}#t=0.1" muted playsinline preload="metadata" ${extra}></video>`
     :`<img src="${m.src}" ${extra}>`
