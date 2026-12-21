@@ -9,6 +9,23 @@ import recordsRouter from './routes/records.js'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const app = express()
 
+// 모바일 앱(Capacitor)에서 오는 요청 허용.
+// 앱 안의 화면 주소는 iOS: capacitor://localhost, Android: https://localhost 라서 서버와 주소가 다름.
+// 로그인은 쿠키가 아니라 Authorization 헤더 토큰을 쓰므로 credentials 는 허용하지 않음.
+const APP_ORIGINS = new Set(['capacitor://localhost', 'https://localhost', 'http://localhost'])
+app.use((req, res, next) => {
+  const origin = req.headers.origin
+  if (origin && APP_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin)
+    res.setHeader('Vary', 'Origin')
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS')
+    res.setHeader('Access-Control-Allow-Headers', 'Authorization,Content-Type')
+    res.setHeader('Access-Control-Max-Age', '600')
+    if (req.method === 'OPTIONS') return res.sendStatus(204)
+  }
+  next()
+})
+
 app.use(express.json())
 app.use(express.static(join(__dirname, 'public')))
 // 기록에 올린 사진/영상. 파일 이름이 무작위라 주소를 아는 사람만 볼 수 있음 (로그인 확인은 아직 없음)

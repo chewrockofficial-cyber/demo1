@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">츄락</string>
+    <string name="title_activity_main">츄락</string>
+    <string name="package_name">com.chewrock.app</string>
+    <string name="custom_url_scheme">com.chewrock.app</string>
+</resources>

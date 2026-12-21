@@ -411,6 +411,7 @@
   </div>
 </div>
 
+  <script src="/env.js"></script>
   <script>
     // ── 잔액 ──────────────────────
     let balance = 128
@@ -432,7 +433,7 @@
       const token = localStorage.getItem('token') // 로그인 시 저장하는 키 이름에 맞게 조정
       if (!token) return // 비로그인 상태면 localStorage 값 그대로 사용
       try {
-        const res = await fetch('/api/user/me', {
+        const res = await fetch(apiUrl('/api/user/me'), {
           headers: { Authorization: `Bearer ${token}` }
         })
         if (!res.ok) return // 엔드포인트 없으면 조용히 폴백
