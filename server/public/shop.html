@@ -79,7 +79,7 @@
     }
     .balance-text {
       font-family: 'Galmuri14', monospace;
-      font-size: 10px;
+      font-size: 12px;
       color: #111;
     }
 
@@ -137,8 +137,8 @@
       flex: 1;
       padding: 9px 0;
       text-align: center;
-      font-family: 'Galmuri11', monospace;
-      font-size: 11px;
+      font-family: 'Galmuri14', monospace;
+      font-size: 12px;
       color: #888;
       cursor: pointer;
       border-left: 1.5px solid #eee;
@@ -154,21 +154,24 @@
       text-align: center;
       padding: 40px 20px;
       color: #bbb;
-      font-family: 'Galmuri11', monospace;
-      font-size: 11px;
+      font-family: 'Galmuri14', monospace;
+      font-size: 12px;
       letter-spacing: 0.5px;
     }
     .pills {
       display: flex;
-      gap: 5px;
+      gap: 3px;
       justify-content: center;
       padding: 8px 0 12px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap; /* 탭은 항상 한 줄 */
     }
     .pill {
       font-family: 'Galmuri14', monospace;
-      font-size: 6px;
-      padding: 5px 8px;
+      font-size: clamp(10px, 3.4vw, 12px); /* 360px 이상 폰은 12px, 더 좁은 폰에서만 살짝 줄어듦 */
+      padding: 5px 3px;
+      flex: 1 1 auto;
+      text-align: center;
+      white-space: nowrap;
       border-radius:0;
       border: 1.5px solid #ddd;
       color: #bbb;
@@ -222,7 +225,7 @@
       background: #ff4444;
       color: #fff;
       font-family: 'Galmuri14', monospace;
-      font-size: 5px;
+      font-size: 10px;
       padding: 3px 5px;
       border-radius:0;
       letter-spacing: 0.5px;
@@ -262,7 +265,8 @@
     }
 
     .item-name {
-      font-size: 11px;
+      font-family: 'Galmuri14', monospace;
+      font-size: 14px;
       color: #333;
       margin-bottom: 6px;
       line-height: 1.3;
@@ -279,13 +283,13 @@
       border-radius:0;
     }
     .item-price img {
-      width: 14px;
+      width: 20px;
       height: auto;
       image-rendering: pixelated;
     }
     .item-price-text {
       font-family: 'Galmuri14', monospace;
-      font-size: 8px;
+      font-size: 12px;
       color: #111;
     }
     .price-owned {
@@ -308,7 +312,7 @@
       align-items: center;
       gap: 8px;
       font-family: 'Galmuri14', monospace;
-      font-size: 9px;
+      font-size: 14px;
       color: #fff;
       background: #111;
       border: none;
@@ -318,7 +322,7 @@
     }
     .buy-btn:active { background: #333; }
     .buy-btn img {
-      width: 14px;
+      width: 20px;
       height: auto;
       image-rendering: pixelated;
     }
@@ -347,6 +351,14 @@
     }
     .nav-item.active { color: #111; }
     .nav-item.active .nav-label { color: #111; }
+
+    /* 쵸크 부족 팝업 (알림 화면 팝업과 같은 모양) */
+    .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:100;align-items:center;justify-content:center}
+    .modal-backdrop.show{display:flex}
+    .modal{background:#fff;padding:22px 18px;width:82%;max-width:280px;border:2px solid #111}
+    .modal-title{font-family:'Galmuri14',monospace;font-size:14px;color:#111;margin-bottom:8px}
+    .modal-sub{font-family:'Galmuri14',monospace;font-size:12px;color:#999;margin-bottom:16px;line-height:1.6}
+    .btn-close-modal{width:100%;padding:12px;background:#111;color:#fff;border:none;font-size:12px;cursor:pointer;font-family:'Galmuri14',monospace}
   </style>
 </head>
 <body>
@@ -363,7 +375,7 @@
     <!-- 나비 미리보기 (스크롤 밖에 고정) -->
     <div class="preview">
       <div class="nabi-canvas" id="nabi-canvas">
-        <img class="layer-base" id="nabi-base" src="/00.images/00.nabi/nabi_front_shirt_lv1.png" alt="나비">
+        <img class="layer-base" id="nabi-base" src="/00.images/00.nabi/nabi_front_chalk_lv1.png" alt="나비">
         <!-- 착용중인 아이템 레이어가 JS로 여기에 추가됨 -->
       </div>
     </div>
@@ -395,6 +407,15 @@
         <img src="/00.images/01.items/chalk_piece.png" alt="">
         <span id="buy-btn-price"></span>
       </button>
+    </div>
+
+    <!-- 쵸크 부족 팝업 -->
+    <div class="modal-backdrop" id="lack-modal" onclick="closeLackModal(event)">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-title">쵸크가 부족해요!</div>
+        <div class="modal-sub">필요: <span id="lack-need"></span> / 보유: <span id="lack-have"></span></div>
+        <button class="btn-close-modal" onclick="closeLackModal()">확인</button>
+      </div>
     </div>
 
       <!-- 메뉴바 -->
@@ -610,7 +631,9 @@
       const total = targets.reduce((sum, it) => sum + it.price, 0)
 
       if (balance < total) {
-        alert(`쵸크가 부족해요!\n필요: ${total} / 보유: ${balance}`)
+        document.getElementById('lack-need').textContent = total
+        document.getElementById('lack-have').textContent = balance
+        document.getElementById('lack-modal').classList.add('show')
         return
       }
 
@@ -627,6 +650,11 @@
       render()
     }
 
+    function closeLackModal(e) {
+      if (e && e.target !== document.getElementById('lack-modal')) return
+      document.getElementById('lack-modal').classList.remove('show')
+    }
+
     // ── 나비에게 보여줄 코디 계산 ────────────────────
     // 실제 outfit은 건드리지 않고, 미리보기 중인 아이템을 얹은 임시 버전만 만든다
     function getDisplayOutfit() {
@@ -641,7 +669,7 @@
     // ── 나비 미리보기 렌더링 ──────────────────────────
     function renderNabiPreview() {
       const canvas = document.getElementById('nabi-canvas')
-      document.getElementById('nabi-base').src = `/00.images/00.nabi/nabi_front_shirt_lv${userLevel}.png`
+      document.getElementById('nabi-base').src = `/00.images/00.nabi/nabi_front_chalk_lv${userLevel}.png`
 
       canvas.querySelectorAll('img:not(.layer-base)').forEach(el => el.remove())
 
