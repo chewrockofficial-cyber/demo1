@@ -5,6 +5,7 @@ import db from './db.js'
 import { PORT, UPLOAD_DIR } from './config.js'
 import authRouter from './routes/auth.js'
 import recordsRouter from './routes/records.js'
+import requireAuth from './middleware/requireAuth.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const app = express()
@@ -41,7 +42,8 @@ app.get('/api/hello', (req, res) => {
 
 // 클라이밍장 검색 (카카오 로컬 키워드 검색 중계)
 // 프론트에서 키를 노출하지 않도록 서버가 대신 카카오에 요청함
-app.get('/api/search-gym', async (req, res) => {
+// 로그인한 사람만: 아무나 부르면 우리 카카오 사용량을 남이 써 버릴 수 있음
+app.get('/api/search-gym', requireAuth, async (req, res) => {
   const query = (req.query.q || '').trim()
   if (!query) return res.json({ gyms: [] })
 

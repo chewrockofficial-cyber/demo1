@@ -165,7 +165,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .detail-stats{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .detail-stat{display:flex;align-items:center;justify-content:center;gap:4px;background:#f8f8f8;border:1.5px solid #111;border-radius:0;padding:0 6px;height:22px;box-sizing:border-box}
 .detail-stat-text{font-size:11px;color:#555}
-.detail-memo{font-size:11px;color:#444;line-height:1.8;background:#fafafa;border-radius:0;padding:14px;margin-bottom:14px}
+.detail-memo{font-size:12px;color:#444;line-height:1.8;background:#fafafa;border-radius:0;padding:14px;margin-bottom:14px}
 .detail-rewards{display:flex;gap:8px;flex-wrap:wrap}
 .detail-reward{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:0;font-size:12px}
 .detail-reward.chalk{background:#fff;border:1.5px solid #111;color:#111}
@@ -192,6 +192,9 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .limit-popup-title{font-size:13px;color:#111;margin-bottom:8px;letter-spacing:0.5px}
 .limit-popup-msg{font-size:12px;color:#666;line-height:1.7;margin-bottom:16px}
 .limit-popup-btn{width:100%;padding:12px;background:#111;color:#fff;border:none;font-size:12px;cursor:pointer}
+.popup-btns{display:flex;gap:8px}
+.popup-btns .limit-popup-btn.sub{background:#f5f5f5;color:#666}
+.detail-close-btn{background:none;border:none;cursor:pointer;font-size:18px;color:#bbb;width:28px;height:28px;line-height:1;padding:0}
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:0;font-size:12px;z-index:999;white-space:nowrap;display:none;letter-spacing:0.5px}
 .toast.show{display:block}
 .bottomnav{background:#fff;border-top:1.5px solid #eee;display:flex;padding:14px 0 20px;flex-shrink:0}
@@ -296,6 +299,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
     <div class="detail-header-row">
       <button class="detail-edit-btn" id="detailFavBtn" onclick="toggleFavoriteRecord()"><img src="" id="detailFavIcon" alt="즐겨찾기"></button>
       <button class="detail-edit-btn" id="detailEditBtn" onclick="openEditModal()"><img src="" id="detailEditIcon" alt="수정"></button>
+      <button class="detail-close-btn" onclick="closeDetailModal()" aria-label="닫기">×</button>
     </div>
     <div class="detail-photo" id="detailPhoto">🧗</div>
     <div class="detail-body">
@@ -313,6 +317,25 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
     <div class="px limit-popup-title">업로드 최대 개수 도달</div>
     <div class="px limit-popup-msg">사진 / 영상은 최대 20개까지<br>업로드할 수 있어요.<br>추가하려면 기존 항목을 삭제해주세요.</div>
     <button class="px limit-popup-btn" onclick="closeLimitPopup()">확인</button>
+  </div>
+</div>
+<!-- 안내 팝업 (브라우저 경고창 대신) -->
+<div class="limit-backdrop" id="msgPopup" onclick="closeMsgPopup()">
+  <div class="limit-popup" onclick="event.stopPropagation()">
+    <div class="px limit-popup-title" id="msgPopupTitle"></div>
+    <div class="px limit-popup-msg" id="msgPopupText"></div>
+    <button class="px limit-popup-btn" onclick="closeMsgPopup()">확인</button>
+  </div>
+</div>
+<!-- 작성 중 닫을 때 확인 -->
+<div class="limit-backdrop" id="discardPopup">
+  <div class="limit-popup" onclick="event.stopPropagation()">
+    <div class="px limit-popup-title">작성을 취소할까요?</div>
+    <div class="px limit-popup-msg">입력한 내용은 저장되지 않아요.</div>
+    <div class="popup-btns">
+      <button class="px limit-popup-btn sub" onclick="document.getElementById('discardPopup').classList.remove('show')">계속 쓰기</button>
+      <button class="px limit-popup-btn" onclick="discardWrite()">작성 취소</button>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -339,11 +362,10 @@ async function fetchGyms(q) {
   dd.innerHTML = `<div class="gym-dropdown-msg">검색 중...</div>`
   dd.classList.add('show')
   try {
-    const res = await fetch(apiUrl(`/api/search-gym?q=${encodeURIComponent(q)}`))
-    const data = await res.json()
+    const data = await api(`/api/search-gym?q=${encodeURIComponent(q)}`)
     renderGymOptions(data.gyms || [])
   } catch (e) {
-    dd.innerHTML = `<div class="gym-dropdown-msg">검색을 불러올 수 없어요</div>`
+    dd.innerHTML = `<div class="gym-dropdown-msg">지금은 검색이 안 돼요. 직접 입력해 주세요</div>`
   }
 }
 
@@ -353,13 +375,11 @@ function renderGymOptions(gyms) {
     dd.innerHTML = `<div class="gym-dropdown-msg">검색 결과가 없어요 (직접 입력 가능)</div>`
     return
   }
-  dd.innerHTML = gyms.map(g => {
-    const name = g.name.replace(/'/g, "\\'")
-    return `<div class="gym-option" onmousedown="selectGym('${name}')">
-      <div class="gym-option-name">${g.name}</div>
-      ${g.address ? `<div class="gym-option-addr">${g.address}</div>` : ''}
-    </div>`
-  }).join('')
+  // 검색 결과 글자는 카카오에서 온 값이라 그대로 HTML 에 넣지 않고 esc() 로 감쌈
+  dd.innerHTML = gyms.map(g => `<div class="gym-option" data-name="${esc(g.name)}" onmousedown="selectGym(this.dataset.name)">
+      <div class="gym-option-name">${esc(g.name)}</div>
+      ${g.address ? `<div class="gym-option-addr">${esc(g.address)}</div>` : ''}
+    </div>`).join('')
   dd.classList.add('show')
 }
 
@@ -457,6 +477,23 @@ async function init(){
   }catch(e){showToast(e.message)}
 }
 // 기기 시간대 기준 오늘 날짜 (toISOString 은 UTC 라서 한국 오전 9시 전에는 어제 날짜가 나옴)
+// 'YYYY-MM-DD' → '12월 28일 (월)' (다른 해면 '2025년 1월 5일 (일)')
+function fmtDate(ds){
+  const [y,m,d]=String(ds).split('-').map(Number)
+  if(!y||!m||!d) return ds
+  const w='일월화수목금토'[new Date(y,m-1,d).getDay()]
+  return (y===new Date().getFullYear()?'':y+'년 ')+m+'월 '+d+'일 ('+w+')'
+}
+// 기록 날짜는 오늘부터 30일 전까지 (서버 RECORD_MAX_DAYS_AGO 와 같은 값)
+const RECORD_MAX_DAYS_AGO=30
+function daysAgoStr(n){const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+// 날짜 입력칸에서 고를 수 있는 범위. 수정할 때 원래 날짜가 30일보다 오래됐으면 그 날짜도 고를 수 있게 둠
+function setDateRange(keepDate){
+  const el=document.getElementById('inputDate')
+  const min=daysAgoStr(RECORD_MAX_DAYS_AGO)
+  el.min=keepDate&&keepDate<min?keepDate:min
+  el.max=todayStr()
+}
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function updateHeader(){
   document.getElementById('chalkText').textContent=state.chalkCount+'꼬집'
@@ -478,15 +515,17 @@ function renderFeed(){
     el.innerHTML='<div class="empty-state"><div class="empty-icon">🧗</div><div class="px empty-title">아직 기록이 없어요<br><br>첫 클라이밍 기록을 남기고<br>나비를 성장시켜보세요!</div><button class="px btn-first-record" onclick="openWriteModal()">첫 기록 남기기</button></div>'
     return
   }
+  // 즐겨찾기 먼저(최근에 즐겨찾기한 순), 그다음 날짜 최신순 (서버 정렬과 같게)
   const sortedRecords=[...state.records].sort((a,b)=>{
     if(!!a.favorite!==!!b.favorite) return a.favorite ? -1 : 1
     if(a.favorite && b.favorite) return (b.favoritedAt||0)-(a.favoritedAt||0)
-    return 0
+    if(a.date!==b.date) return a.date<b.date?1:-1
+    return b.id-a.id
   })
   el.innerHTML=sortedRecords.map(r=>`
     <div class="record-card" onclick="openDetailModal(${r.id})">
       <div class="card-header">
-        <div><div class="px card-date">${r.date}</div><div class="card-gym">${r.favorite?`<img src="${ICON_FAVORITE}" alt="즐겨찾기" style="width:13px;height:13px;vertical-align:-2px;margin-right:3px;image-rendering:pixelated">`:''}${esc(r.gym)}</div></div>
+        <div><div class="px card-date">${fmtDate(r.date)}</div><div class="card-gym">${r.favorite?`<img src="${ICON_FAVORITE}" alt="즐겨찾기" style="width:13px;height:13px;vertical-align:-2px;margin-right:3px;image-rendering:pixelated">`:''}${esc(r.gym)}</div></div>
         <div class="card-header-right">
           ${r.nabiGrew?`<div class="nabi-grow-badge"><span class="px nabi-grow-text">나비 성장</span></div>`:''}
           ${r.chalkReward>0?`<div class="card-reward"><img src="${ICON_CHALK}" style="width:15px;height:auto;image-rendering:pixelated;vertical-align:middle"><span class="px card-reward-text">+${r.chalkReward}꼬집</span></div>`:''}
@@ -518,7 +557,7 @@ function renderCalendar(){
   if(selectedCalDate){
     const dr=state.records.filter(r=>r.date===selectedCalDate)
     sel=dr.length
-      ?`<div class="cal-selected-records"><div class="px cal-selected-title">${selectedCalDate} 기록 ${dr.length}개</div>${dr.map(r=>`<div class="cal-record-item" onclick="openDetailModal(${r.id})"><span style="font-size:18px">🧗</span><div><div class="cal-record-gym">${esc(r.gym)}</div>${gradeChipsHtml(r.grades)||(r.diff?`<div class="px cal-record-sub">${r.diff}</div>`:'')}</div></div>`).join('')}</div>`
+      ?`<div class="cal-selected-records"><div class="px cal-selected-title">${fmtDate(selectedCalDate)} 기록 ${dr.length}개</div>${dr.map(r=>`<div class="cal-record-item" onclick="openDetailModal(${r.id})"><span style="font-size:18px">🧗</span><div><div class="cal-record-gym">${esc(r.gym)}</div>${gradeChipsHtml(r.grades)||(r.diff?`<div class="px cal-record-sub">${r.diff}</div>`:'')}</div></div>`).join('')}</div>`
       :`<div class="cal-selected-records"><div class="px cal-empty">이 날은 기록이 없어요</div></div>`
   }
   el.innerHTML=`<div class="calendar-wrap"><div class="cal-header"><button class="px cal-nav" onclick="changeMonth(-1)">◀</button><div class="px cal-month">${calYear}. ${monthNames[calMonth-1]}</div><button class="px cal-nav" onclick="changeMonth(1)">▶</button></div><div class="cal-grid">${dayLabels.map(d=>`<div class="px cal-day-label">${d}</div>`).join('')}${days}</div>${sel}</div>`
@@ -541,8 +580,28 @@ function openWriteModal(){
   document.getElementById('inputPhotoFile').value=''
   document.getElementById('optionalSection').classList.remove('show')
   document.getElementById('optToggleIcon').textContent='▶'
+  setDateRange()
+  showWriteModal()
+}
+// 작성 창을 열 때 내용을 기억해 두고, 닫을 때 바뀐 게 있으면 확인을 받는다
+let writeSnapshot=''
+function writeFormState(){
+  return JSON.stringify([
+    document.getElementById('inputGym').value, document.getElementById('inputDate').value,
+    document.getElementById('inputMemo').value, document.getElementById('inputCond').value,
+    document.getElementById('inputDur').value, gradeCounts, selectedMedia.map(m=>m.id)])
+}
+function showWriteModal(){
+  writeSnapshot=writeFormState()
   document.getElementById('writeModalBackdrop').classList.add('show')
 }
+function hideWriteModal(){
+  document.getElementById('writeModalBackdrop').classList.remove('show')
+  document.getElementById('discardPopup').classList.remove('show')
+  selectedMedia.forEach(m=>{if(m.file)URL.revokeObjectURL(m.src)})
+  editingRecordId=null
+}
+function discardWrite(){hideWriteModal()}
 function getMedia(r){
   if(r.media&&r.media.length) return r.media
   return r.photo?[{type:'image',src:r.photo}]:[]
@@ -555,6 +614,12 @@ function mediaEl(m,extra){
     ?`<video src="${m.src}#t=0.1" muted playsinline preload="metadata" ${extra}></video>`
     :`<img src="${m.src}" ${extra}>`
 }
+function showMsgPopup(title,msg){
+  document.getElementById('msgPopupTitle').textContent=title
+  document.getElementById('msgPopupText').textContent=msg
+  document.getElementById('msgPopup').classList.add('show')
+}
+function closeMsgPopup(){document.getElementById('msgPopup').classList.remove('show')}
 function showLimitPopup(){document.getElementById('limitPopup').classList.add('show')}
 function closeLimitPopup(){document.getElementById('limitPopup').classList.remove('show')}
 function openMediaPicker(){
@@ -594,7 +659,12 @@ function renderMediaGrid(){
   grid.innerHTML=html
   document.getElementById('mediaCountNum').textContent=selectedMedia.length
 }
-function closeWriteModal(e){if(e&&e.target!==document.getElementById('writeModalBackdrop'))return;document.getElementById('writeModalBackdrop').classList.remove('show')}
+function closeWriteModal(e){
+  if(e&&e.target!==document.getElementById('writeModalBackdrop'))return
+  if(saving) return
+  if(writeFormState()!==writeSnapshot){document.getElementById('discardPopup').classList.add('show');return}
+  hideWriteModal()
+}
 // 색깔별 개수 그리드 렌더링
 function renderGradeGrid(){
   const grid=document.getElementById('gradeGrid')
@@ -634,9 +704,11 @@ async function saveRecord(){
   const memo=document.getElementById('inputMemo').value.trim()
   const cond=document.getElementById('inputCond').value
   const dur=parseInt(document.getElementById('inputDur').value)||0
-  if(!selectedMedia.length){alert('사진이나 영상을 1개 이상 추가해주세요! 📸');return}
-  if(!gym){alert('클라이밍장 이름을 입력해주세요!');return}
-  if(!date){alert('날짜를 입력해주세요!');return}
+  if(!selectedMedia.length){showMsgPopup('사진이 필요해요','사진이나 영상을 1개 이상 추가해주세요!');return}
+  if(!gym){showMsgPopup('클라이밍장을 알려주세요','클라이밍장 이름을 입력해주세요!');return}
+  if(!date){showMsgPopup('날짜를 알려주세요','날짜를 입력해주세요!');return}
+  const el=document.getElementById('inputDate')
+  if(date>el.max||date<el.min){showMsgPopup('날짜를 확인해주세요','기록 날짜는 오늘부터 '+RECORD_MAX_DAYS_AGO+'일 전까지만 고를 수 있어요.');return}
 
   // 서버로 보낼 내용: 글자 정보 + 새로 고른 파일. 수정일 때는 사진 순서(mediaOrder)도 보냄
   const form=new FormData()
@@ -667,17 +739,15 @@ async function saveRecord(){
     }else{
       state.records.unshift(data.record)
     }
-    selectedMedia.forEach(m=>{if(m.file)URL.revokeObjectURL(m.src)})
-    document.getElementById('writeModalBackdrop').classList.remove('show')
-    editingRecordId=null
+    hideWriteModal()
     const r=data.record
     if(isEdit) showToast('✏️ 기록이 수정됐어요!')
     else if(r.chalkReward>0) showToast('<img src="'+ICON_CHALK+'" style="width:16px;height:auto;image-rendering:pixelated;vertical-align:middle"> +'+r.chalkReward+'꼬집을 획득했어요!',true)
     else if(r.nabiGrew) showToast('🐱 나비가 한 단계 성장했어요!')
-    else showToast('🎉 오늘의 클라이밍이 저장됐어요!')
+    else showToast(r.date===todayStr()?'🎉 오늘의 클라이밍이 저장됐어요!':'🎉 기록이 저장됐어요!')
     updateHeader();renderFeed();renderCalendar()
   }catch(e){
-    alert(e.message)
+    showMsgPopup('저장하지 못했어요',e.message)
   }finally{
     saving=false
     btnText.textContent=prevText
@@ -691,7 +761,7 @@ function openDetailModal(id){
   favIcon.src=ICON_FAVORITE
   favIcon.classList.toggle('active', !!r.favorite)
   document.getElementById('detailGym').textContent=r.gym
-  document.getElementById('detailDate').textContent=r.date
+  document.getElementById('detailDate').textContent=fmtDate(r.date)
   const dm=getMedia(r)
   document.getElementById('detailPhoto').innerHTML=dm.length
     ?`<div class="detail-gallery" onscroll="updateGalleryIdx(this)">${dm.map(m=>mediaEl(m,m.type==='video'?'controls':'')).join('')}</div>${dm.length>1?`<div class="px detail-photo-idx" id="detailPhotoIdx">1 / ${dm.length}</div>`:''}`
@@ -742,7 +812,8 @@ function openEditModal(){
   document.getElementById('inputPhotoFile').value=''
   document.getElementById('modalTitleText').textContent='기록 수정'
   document.getElementById('btnSaveText').textContent='수정 완료'
-  document.getElementById('writeModalBackdrop').classList.add('show')
+  setDateRange(r.date)
+  showWriteModal()
 }
 // isHtml: 쵸크 아이콘처럼 우리가 만든 HTML 을 보여줄 때만 true (서버/사용자 글자는 항상 false)
 function showToast(msg,isHtml){const t=document.getElementById('toast');if(isHtml)t.innerHTML=msg;else t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
