@@ -25,3 +25,4 @@ export const MAX_MEDIA_BYTES = 200 * 1024 * 1024 // 파일 1개당 200MB (영상
 export const NABI_MAX_STAGE = 5
 export const RECORD_MILESTONES = [5, 10, 20] // 누적 기록 수가 이 값이 되면 쵸크 +1
 export const TIME_ZONE = 'Asia/Seoul'
+export const RECORD_MAX_DAYS_AGO = 30 // 기록 날짜는 오늘부터 30일 전까지만 (미래 날짜는 안 됨)

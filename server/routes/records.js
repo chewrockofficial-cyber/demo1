@@ -6,7 +6,7 @@ import { join } from 'path'
 import requireAuth from '../middleware/requireAuth.js'
 import {
   UPLOAD_DIR, MAX_MEDIA_PER_RECORD, MAX_MEDIA_BYTES,
-  NABI_MAX_STAGE, RECORD_MILESTONES, TIME_ZONE,
+  NABI_MAX_STAGE, RECORD_MILESTONES, TIME_ZONE, RECORD_MAX_DAYS_AGO,
 } from '../config.js'
 
 mkdirSync(UPLOAD_DIR, { recursive: true })
@@ -40,6 +40,8 @@ router.use(requireAuth)
 const now = () => new Date().toISOString()
 // 한국 시간 기준 오늘 날짜 'YYYY-MM-DD'
 const todayKst = () => new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE }).format(new Date())
+// 'YYYY-MM-DD' 에서 n일 뺀 날짜
+const minusDays = (ymd, n) => new Date(Date.parse(ymd + 'T00:00:00Z') - n * 86400000).toISOString().slice(0, 10)
 
 function removeFiles(fileNames) {
   for (const name of fileNames) unlink(join(UPLOAD_DIR, name), () => {})
@@ -50,7 +52,8 @@ function mediaTypeOf(mimetype) {
 }
 
 // 화면에서 보낸 입력값 검사 → DB에 넣을 모양으로 변환
-function parseRecordFields(body) {
+// keepDate: 수정할 때 원래 날짜. 30일이 지난 기록도 날짜를 안 바꾸면 수정할 수 있게 한다
+function parseRecordFields(body, keepDate) {
   const gym = String(body.gym || '').trim()
   if (!gym) throw new BadRequest('클라이밍장 이름을 입력해주세요!')
   if (gym.length > 100) throw new BadRequest('클라이밍장 이름이 너무 길어요.')
@@ -58,6 +61,10 @@ function parseRecordFields(body) {
   const date = String(body.date || '')
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) {
     throw new BadRequest('날짜를 입력해주세요!')
+  }
+  const today = todayKst()
+  if (date !== keepDate && (date > today || date < minusDays(today, RECORD_MAX_DAYS_AGO))) {
+    throw new BadRequest(`기록 날짜는 오늘부터 ${RECORD_MAX_DAYS_AGO}일 전까지만 고를 수 있어요.`)
   }
 
   let grades
@@ -195,13 +202,13 @@ router.put('/:id', upload.array('media', MAX_MEDIA_PER_RECORD), (req, res, next)
   try {
     const db = req.app.locals.db
     const recordId = Number(req.params.id)
-    const record = db.prepare('SELECT id FROM records WHERE id = ? AND user_id = ?').get(recordId, req.userId)
+    const record = db.prepare('SELECT id, climbed_on FROM records WHERE id = ? AND user_id = ?').get(recordId, req.userId)
     if (!record) {
       removeFiles(files.map(f => f.filename))
       return res.status(404).json({ error: '기록을 찾을 수 없어요.' })
     }
 
-    const f = parseRecordFields(req.body)
+    const f = parseRecordFields(req.body, record.climbed_on)
     let order
     try { order = JSON.parse(req.body.mediaOrder || '[]') } catch { throw new BadRequest('사진 순서 정보가 올바르지 않아요.') }
     if (!Array.isArray(order) || order.length === 0) throw new BadRequest('사진이나 영상을 1개 이상 추가해주세요! 📸')
