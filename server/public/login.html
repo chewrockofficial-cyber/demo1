@@ -324,7 +324,9 @@
           currentTab === 'login' ? `${data.user.nickname}님, 반가워요!` : `${data.user.nickname}님, 환영해요!`
         document.getElementById('success-sub').textContent =
           currentTab === 'login' ? '잠시 후 이동할게요' : '첫 클라이밍을 기록해봐요'
-        setTimeout(() => { window.location.href = '/loading.html?next=/index.html&delay=1500' }, 1500)
+        // 가입 직후에만 온보딩을 보여준다. 로그인은 지금처럼 로딩 → 메인
+        const next = currentTab === 'login' ? '/loading.html?next=/index.html&delay=1500' : '/onboarding.html'
+        setTimeout(() => { window.location.replace(next) }, 1500)
  } catch (err) {
         showError('서버에 연결할 수 없어요. 잠시 후 다시 시도해주세요.')
       } finally {
