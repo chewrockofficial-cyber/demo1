@@ -37,7 +37,10 @@ cpSync(src, dest, {
 
 writeFileSync(join(dest, 'env.js'), `// prepare-web.mjs 가 만든 파일 (직접 수정하지 마세요)
 window.CHEWROCK_API_BASE = ${JSON.stringify(apiUrl)}
+window.CHEWROCK_IS_APP = true
 window.apiUrl = function (path) { return (window.CHEWROCK_API_BASE || '') + path }
+// 앱에서 열렸을 때 <html class="is-app"> → app.css 의 전체 화면 규칙이 적용됨
+if (window.CHEWROCK_IS_APP) document.documentElement.classList.add('is-app')
 `)
 
 console.log(`✅ www 준비 완료 (서버 주소: ${apiUrl})`)

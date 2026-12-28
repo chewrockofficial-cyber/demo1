@@ -35,7 +35,9 @@ img { image-rendering: pixelated; }
 
 </style>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<link rel="stylesheet" href="/app.css">
+<script src="/env.js"></script>
 <title>Nabi — 기록</title>
 <style>
 .px{font-family:'Galmuri14', monospace}
@@ -315,7 +317,6 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 <div class="toast" id="toast"></div>
 </div>
 
-<script src="/env.js"></script>
 <script>
 // ── 클라이밍장 자동완성 (카카오 검색, 서버 중계) ──────────
 // searchGyms가 서버 /api/search-gym 을 호출 → 카카오 실시간 검색 결과
