@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <link rel="stylesheet" href="/app.css">
 <script src="/env.js"></script>
+<script src="/auth-guard.js"></script>
 <title>Nabi</title>
 <style>
 @font-face {
@@ -611,7 +612,6 @@ function closeStageInfo(e) {
 function toast2(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
 
 // 메인 탭 상단 '기록 업로드' 바로가기 아이콘: 기록 탭의 '기록 업로드' 버튼과 동일한 모달로 바로 랜딩
-// TODO: record.html이 실제로 어떤 파라미터/앵커로 업로드 모달을 여는지 확인되면 아래 경로를 맞춰야 함 (현재는 ?openUpload=1 가정)
 function goToRecordUpload() {
   window.location.href = 'record.html?openUpload=1';
 }
@@ -701,8 +701,8 @@ function changeLanguage() {
 
 function handleLogout() {
   if (confirm('로그아웃 하시겠어요?')) {
-    toast2('로그아웃되었습니다');
-    closeMyPage();
+    // 토큰·사용자 정보 삭제 후 로그인 화면으로 (auth-guard.js)
+    chewrockLogout();
   }
 }
 
