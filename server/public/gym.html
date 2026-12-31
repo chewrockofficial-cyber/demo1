@@ -1121,12 +1121,12 @@ function openGymSettings(){
     <div class="px settings-section-label">기본 정보</div>
     <div class="settings-field">
       <div class="px settings-field-label">암장 이름</div>
-      <input type="text" class="mini-modal-input" id="gymSettingsName" maxlength="20" value="${esc(g.name)}">
+      <input type="text" class="mini-modal-input" id="gymSettingsName" maxlength="20" value="${esc(g.name)}"${isLeader ? '' : ' readonly'}>
       <div class="px settings-field-error" id="gymSettingsNameError"></div>
     </div>
     <div class="settings-field">
       <div class="px settings-field-label">암장 소개</div>
-      <input type="text" class="mini-modal-input" id="gymSettingsDesc" maxlength="20" placeholder="암장을 소개해주세요" value="${esc(g.description)}">
+      <input type="text" class="mini-modal-input" id="gymSettingsDesc" maxlength="20" placeholder="${isLeader ? '암장을 소개해주세요' : '아직 소개가 없어요'}" value="${esc(g.description)}"${isLeader ? '' : ' readonly'}>
     </div>
     <div class="settings-field">
       <div class="px settings-field-label">초대 코드</div>
@@ -1136,8 +1136,11 @@ function openGymSettings(){
       </div>
       <div class="px settings-field-hint">다른 나비들이 암장 이름 또는 이 코드로 가입할 수 있어요</div>
     </div>
-    <button class="px mini-modal-btn" onclick="saveGymSettings()">저장하기</button>
-    <button class="px mini-modal-cancel" onclick="closeMiniModal()">취소</button>
+    ${isLeader ? `<button class="px mini-modal-btn" onclick="saveGymSettings()">저장하기</button>
+    <button class="px mini-modal-cancel" onclick="closeMiniModal()">취소</button>` : `<div class="px settings-field-hint" style="margin-top:-6px;margin-bottom:10px">암장 이름과 소개는 반장만 바꿀 수 있어요</div>
+    <button class="px mini-modal-cancel" onclick="closeMiniModal()">닫기</button>
+    <div class="settings-divider"></div>
+    <button class="px settings-action-btn danger" onclick="openLeaveGymConfirm()">암장 나가기</button>`}
     ${isLeader ? `
     <div class="settings-divider"></div>
     <div class="px settings-section-label">반장의 권한</div>
@@ -1159,6 +1162,7 @@ function copyInviteCode(){
 }
 function saveGymSettings(){
   const g = CURRENT_GYM;
+  if(!amLeader(g)) return; // 이름·소개는 반장만 (12/31 결정). TODO(P9): 서버도 반장 아니면 403
   const nameInput = document.getElementById('gymSettingsName');
   const errEl = document.getElementById('gymSettingsNameError');
   const newName = nameInput.value.trim();
@@ -1256,6 +1260,34 @@ function doKickMember(memberId){
   // TODO: 실제 서비스 연동 시 서버로 강퇴 내역(memberId, reason) 전송
   closeMiniModal();
   toast2(`${target.name}을(를) 강퇴했어요`);
+}
+
+// ── 암장 나가기 (반장이 아닌 멤버만, 12/31 결정) ───────────────────
+// 보낸 홀드와 기부한 꼬집은 암장에 남음. 초대 코드로 다시 들어올 수 있음
+// TODO(P9): POST /api/villages/:id/leave
+function openLeaveGymConfirm(){
+  const g = CURRENT_GYM;
+  if(!g || amLeader(g)) return;
+  openMiniModal(`
+    <div class="px settings-back-link" onclick="openGymSettings()">← 뒤로</div>
+    <div class="px mini-modal-title">암장 나가기</div>
+    <div class="px mini-modal-sub">${esc(g.name)}에서 나가요</div>
+    <label class="confirm-checkbox-row">
+      <input type="checkbox" id="leaveGymCheck" onchange="document.getElementById('leaveGymBtn').disabled=!this.checked">
+      <span>보낸 홀드와 기부한 꼬집은 암장에 남고 돌려받지 않는다는 것을 확인했어요</span>
+    </label>
+    <button class="px mini-modal-btn" id="leaveGymBtn" style="background:#e63946;border-color:#e63946" disabled onclick="doLeaveGym()">나가기</button>
+    <button class="px mini-modal-cancel" onclick="closeMiniModal()">취소</button>
+  `);
+}
+function doLeaveGym(){
+  const g = CURRENT_GYM;
+  if(!g || amLeader(g)) return;
+  USER.gyms = USER.gyms.filter(og=>og.id!==g.id);
+  closeMiniModal();
+  closePanel();
+  toast2(`${g.name}에서 나왔어요`);
+  init();
 }
 
 function openCloseGymConfirm(){
@@ -1838,6 +1870,8 @@ function buildWallShareImage(floor, callback){
   };
   base.src = detailImg;
 }
+// TODO(P9): iOS 앱 안에서는 <a download>로 사진첩에 저장되지 않을 가능성이 큼(유력, 기기 확인 전).
+// 앱에서는 iOS 공유 창(Capacitor Share 등)을 띄우고, 웹에서는 지금처럼 다운로드 (12/31 결정)
 function shareWall(label, evt){
   const floor = CURRENT_WALL_FLOOR;
   if(!floor){ toast2('저장할 벽 정보를 찾을 수 없어요'); return; }
