@@ -375,7 +375,7 @@
     <!-- 나비 미리보기 (스크롤 밖에 고정) -->
     <div class="preview">
       <div class="nabi-canvas" id="nabi-canvas">
-        <img class="layer-base" id="nabi-base" src="/00.images/00.nabi/nabi_front_chalk_lv1.png" alt="나비">
+        <img class="layer-base" id="nabi-base" src="/00.images/00.nabi/nabi_front_plain_lv1.png" alt="나비">
         <!-- 착용중인 아이템 레이어가 JS로 여기에 추가됨 -->
       </div>
     </div>
@@ -669,7 +669,7 @@
     // ── 나비 미리보기 렌더링 ──────────────────────────
     function renderNabiPreview() {
       const canvas = document.getElementById('nabi-canvas')
-      document.getElementById('nabi-base').src = `/00.images/00.nabi/nabi_front_chalk_lv${userLevel}.png`
+      document.getElementById('nabi-base').src = `/00.images/00.nabi/nabi_front_plain_lv${userLevel}.png`
 
       canvas.querySelectorAll('img:not(.layer-base)').forEach(el => el.remove())
 
