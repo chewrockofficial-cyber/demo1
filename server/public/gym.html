@@ -83,7 +83,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .village-action-btn img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 .village-title{font-size:20px;color:#111;font-weight:400;letter-spacing:0.5px}
 .village-title-sign{height:60px;width:auto;image-rendering:pixelated;display:block;margin-left:-16px}
-.village-sub{font-size:11px;color:#888;margin-top:6px}
+.village-sub{font-size:12px;color:#888;margin-top:6px}
 
 /* 상단 - 소속 암장 가로 스크롤 */
 .gym-scroll-row{display:flex;gap:20px;overflow-x:auto;padding:28px 16px 16px;flex-shrink:0;scrollbar-width:none;align-items:flex-end;background-repeat:no-repeat;background-size:cover;background-position:center bottom;}
@@ -97,20 +97,25 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .pickup-card{background:#fff;border:2px solid #111;width:78%;max-width:280px;padding:22px 18px;text-align:center}
 .pickup-icon{width:56px;height:56px;object-fit:contain;image-rendering:pixelated;margin-bottom:8px}
 .pickup-title{font-size:16px;color:#111;margin-bottom:6px}
-.pickup-name{font-size:14px;color:#666;margin-bottom:16px}
+.pickup-name{font-size:14px;color:#666;margin-bottom:10px}
+.pickup-sub{font-size:12px;color:#888;line-height:1.5;margin-bottom:12px}
+.hold-shop-balance{font-size:12px;color:#111;text-align:center;margin-bottom:12px}
+.hold-shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.hold-shop-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border:1.5px solid #222;background:#fff;cursor:pointer}
+.hold-shop-item:active{transform:scale(0.95)}
+.hold-shop-item.disabled{opacity:0.35;cursor:not-allowed}
+.hold-shop-item img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}
+.hold-shop-price{font-size:10px;color:#555}
+.wall-box-note{font-size:12px;color:#666;margin-bottom:12px;line-height:1.5}
 .pickup-btn{width:100%;padding:11px;margin-top:8px;background:#fff;border:2px solid #111;font-size:14px;cursor:pointer;color:#333}
 .pickup-btn-primary{background:#111;color:#fff}
-.pickup-gym-card{text-align:left}
-.pickup-gym-item{display:flex;align-items:center;gap:10px;padding:10px 8px;border:1.5px solid #eee;margin-bottom:8px;cursor:pointer}
-.pickup-gym-item:active{background:#fafafa}
-.pickup-gym-name{font-size:12px;color:#111}
 .gift-set-card{width:86%;max-width:320px}
 .gift-set-title{font-size:16px;color:#111;margin-bottom:4px}
 .gift-set-sub{font-size:12px;color:#666;margin-bottom:14px}
 .gift-set-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
 .gift-set-item{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid #eee;padding:6px 2px}
 .gift-set-item img{width:36px;height:36px;object-fit:contain;image-rendering:pixelated}
-.gift-set-item span{font-size:8px;color:#888}
+.gift-set-item span{font-size:10px;color:#888;text-align:center;line-height:1.3;word-break:keep-all}
 .gym-scroll-row::-webkit-scrollbar{display:none}
 .gym-card{flex-shrink:0;display:flex;flex-direction:column;align-items:center;cursor:pointer;width:122px;transition:transform .12s;position:relative;z-index:2}
 .gym-card:active{transform:scale(0.96)}
@@ -131,7 +136,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .friend-cell:active{transform:scale(0.94)}
 .friend-cell img{width:56px;height:auto;image-rendering:auto}
 .friend-cell.bounce img{animation:bldgBounce 0.32s ease}
-.friend-cell-name{margin-top:7px;color:#111;font-size:11px;font-weight:400;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.friend-cell-name{margin-top:7px;color:#111;font-size:12px;font-weight:400;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
 
 /* 빈 상태 */
 .empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;width:100%}
@@ -155,7 +160,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .panel-header{display:flex;align-items:center;padding:10px 16px;border-bottom:2px solid #eee;flex-shrink:0;gap:8px}
 .panel-name{font-size:16px;color:#111;font-weight:400;letter-spacing:0.5px}
 .panel-name-fav-badge{width:16px;height:16px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}
-.panel-lv{background:#fff;border:2px solid #222;padding:2px 8px;font-size:13px;color:#111;box-shadow:none;flex-shrink:0}
+.panel-lv{background:#fff;border:2px solid #222;padding:2px 8px;font-size:14px;color:#111;box-shadow:none;flex-shrink:0}
 .panel-header-actions{display:flex;align-items:center;gap:10px;margin-left:auto;flex-shrink:0}
 .panel-icon-btn{background:none;border:none;cursor:pointer;font-size:20px;color:#bbb;line-height:1;padding:2px}
 .panel-icon-btn img{width:20px;height:20px;object-fit:contain;image-rendering:pixelated;display:block}
@@ -183,13 +188,13 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .floor-presence-row{position:absolute;inset:0;pointer-events:none}
 .floor-presence-avatar-wrap{position:absolute}
 .floor-presence-avatar{width:36px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(0,0,0,0.25))}
-.floor-presence-me-tag{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:#222;color:#fff;font-size:7px;padding:1px 4px;white-space:nowrap}
+.floor-presence-me-tag{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:#222;color:#fff;font-size:10px;padding:1px 4px;white-space:nowrap}
 .floor-items{padding:12px 14px;display:flex;justify-content:center}
 .chalk-bucket{display:flex;align-items:center;gap:8px;cursor:pointer;background:#fff;border:2px solid #222;box-shadow:none;padding:8px 14px}
 .chalk-bucket:hover{border-color:#000}
 .chalk-bucket-icon{font-size:20px}
-.chalk-bucket-count{font-size:13px;color:#111;font-family:'Galmuri14',monospace}
-.chalk-info-box{background:#fff;border:2px solid #222;padding:10px 12px;font-size:11px;color:#111;line-height:1.5;display:flex;align-items:center;gap:10px}
+.chalk-bucket-count{font-size:14px;color:#111;font-family:'Galmuri14',monospace}
+.chalk-info-box{background:#fff;border:2px solid #222;padding:10px 12px;font-size:12px;color:#111;line-height:1.5;display:flex;align-items:center;gap:10px}
 .chalk-info-preview{width:44px;height:44px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}
 .chalk-donate-btn{flex-shrink:0;background:#fff;color:#111;border:1.5px solid #111;box-shadow:none;padding:8px 12px;font-size:10px;cursor:pointer;white-space:nowrap}
 .chalk-donate-btn:active{transform:scale(0.96)}
@@ -199,7 +204,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .wall-modal-scroll{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:8px -18px 0}
 .wall-modal-scroll::-webkit-scrollbar{display:none}
 .wall-modal-page{min-width:100%;max-width:100%;flex-shrink:0;scroll-snap-align:start}
-.wall-modal-hint{text-align:center;font-size:9px;color:#bbb;padding:6px 0;background:#fafafa;border-bottom:1px solid #eee}
+.wall-modal-hint{text-align:center;font-size:10px;color:#bbb;padding:6px 0;background:#fafafa;border-bottom:1px solid #eee}
 .group-tee{position:relative;flex-shrink:0;background:none;border:none;box-shadow:none;padding:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;width:40px;height:40px}
 .group-tee:hover{border-color:#000}
 .group-tee img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
@@ -208,7 +213,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 
 /* 게시판 - 클릭 없이 바로 보이는 실시간 스레드 */
 .board-thread{background:#fff;border:2px solid #222;box-shadow:none;padding:7px;flex:1;min-height:0;display:flex;flex-direction:column}
-.board-thread-title{font-size:9px;color:#666;margin-bottom:5px;flex-shrink:0}
+.board-thread-title{font-size:10px;color:#666;margin-bottom:5px;flex-shrink:0}
 .board-thread-list{display:flex;flex-direction:column;gap:5px;overflow-y:auto;scrollbar-width:none}
 .board-thread-list::-webkit-scrollbar{display:none}
 .board-thread-item{border-left:3px solid #222;padding-left:6px;display:flex;align-items:flex-start;gap:4px}
@@ -223,10 +228,10 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .friend-profile-name-actions .board-thread-icon-btn img{width:20px;height:20px}
 .board-thread-icon-btn:hover{opacity:1}
 .board-thread-text{font-size:10px;color:#111;line-height:1.4}
-.board-thread-meta{font-size:8px;color:#999;margin-top:1px}
+.board-thread-meta{font-size:10px;color:#999;margin-top:1px}
 .board-thread-input-row{display:flex;gap:4px;margin-top:6px;flex-shrink:0}
-.board-thread-input{flex:1;min-width:0;border:1.5px solid #222;padding:5px 6px;font-size:9px;font-family:'Galmuri14',monospace;outline:none}
-.board-thread-send{flex-shrink:0;border:1.5px solid #222;background:#222;color:#fff;width:24px;font-size:11px;cursor:pointer}
+.board-thread-input{flex:1;min-width:0;border:1.5px solid #222;padding:5px 6px;font-size:10px;font-family:'Galmuri14',monospace;outline:none}
+.board-thread-send{flex-shrink:0;border:1.5px solid #222;background:#222;color:#fff;width:24px;font-size:12px;cursor:pointer}
 
 .stair-sep{padding:0;line-height:0;height:56px;overflow:hidden;border-top:2px solid #222;border-bottom:2px solid #222}
 .stair-sep img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;image-rendering:pixelated;filter:grayscale(35%) contrast(1.05)}
@@ -242,7 +247,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .wall-install-resize-handle{position:absolute;right:-8px;bottom:-8px;width:16px;height:16px;background:#fff;border:2px solid #222;border-radius:50%;cursor:nwse-resize}
 .wall-install-preview.resizing .wall-install-resize-handle{background:#222}
 .wall-install-rotate-line{position:absolute;left:50%;top:-22px;width:2px;height:22px;background:#222;transform:translateX(-50%)}
-.wall-install-rotate-handle{position:absolute;left:50%;top:-38px;width:18px;height:18px;background:#fff;border:2px solid #222;border-radius:50%;transform:translateX(-50%);cursor:grab;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;user-select:none}
+.wall-install-rotate-handle{position:absolute;left:50%;top:-38px;width:18px;height:18px;background:#fff;border:2px solid #222;border-radius:50%;transform:translateX(-50%);cursor:grab;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;user-select:none}
 .wall-install-preview.rotating .wall-install-rotate-handle{background:#222;color:#fff;cursor:grabbing}
 .wall-install-preview.rotate-flipped .wall-install-rotate-line{top:100%;bottom:auto}
 .wall-install-preview.rotate-flipped .wall-install-rotate-handle{top:auto;bottom:-38px}
@@ -251,14 +256,14 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .wall-detail-wrap.installing .wall-detail-img{opacity:0.9}
 .wall-adjust-panel{background:#fff;border-bottom:2px solid #222;padding:10px 14px;display:flex;flex-direction:column;gap:8px}
 .wall-adjust-actions{display:flex;gap:8px}
-.wall-adjust-cancel{flex:1;padding:9px;background:#fff;color:#222;border:2px solid #222;font-size:11px;cursor:pointer}
-.wall-adjust-confirm{flex:1.4;padding:9px;background:#222;color:#fff;border:2px solid #222;font-size:11px;cursor:pointer}
+.wall-adjust-cancel{flex:1;padding:9px;background:#fff;color:#222;border:2px solid #222;font-size:12px;cursor:pointer}
+.wall-adjust-confirm{flex:1.4;padding:9px;background:#222;color:#fff;border:2px solid #222;font-size:12px;cursor:pointer}
 .wall-install-btn{width:100%;margin-bottom:14px;padding:11px;background:#fff;color:#222;border:2px solid #222;box-shadow:none;font-size:12px;cursor:pointer}
 .hold-picker-pop{background:#fff;border:2px solid #222;margin:-8px 0 14px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;box-sizing:border-box}
 .hold-picker-item{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:8px 4px;border:1.5px solid #222;box-sizing:border-box}
 .hold-picker-item:hover{background:#fafafa}
 .hold-picker-icon{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}
-.hold-picker-name{font-size:11px;color:#333;text-align:center;line-height:1.3}
+.hold-picker-name{font-size:12px;color:#333;text-align:center;line-height:1.3}
 
 
 /* 서브 모달 */
@@ -267,7 +272,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .sub-modal{background:#fff;border-radius:0;border-top:3px solid #222;width:100%;height:78%;display:flex;flex-direction:column}
 .sub-modal-handle{width:40px;height:4px;background:#ddd;border-radius:0;margin:12px auto 0;flex-shrink:0}
 .sub-modal-header{padding:10px 18px;border-bottom:1px solid #eee;flex-shrink:0;display:flex;justify-content:space-between;align-items:center}
-.sub-modal-title{font-size:13px;color:#111;font-weight:400;letter-spacing:0.5px}
+.sub-modal-title{font-size:14px;color:#111;font-weight:400;letter-spacing:0.5px}
 .sub-modal-header-actions{display:flex;align-items:center;gap:10px}
 .sub-modal-header-actions .board-thread-icon-btn{opacity:0.7}
 .sub-modal-header-actions .board-thread-icon-btn img{width:18px;height:18px}
@@ -275,9 +280,9 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .route-list,.note-list,.chalk-log,.item-list{display:flex;flex-direction:column;gap:7px}
 .route-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border:2px solid #222;box-shadow:none;background:#fff}
 .route-color{width:14px;height:14px;border-radius:0;border:2px solid #222;flex-shrink:0}
-.route-name{font-size:13px;color:#111}
-.route-grade{font-size:11px;color:#888;margin-top:2px}
-.route-status{margin-left:auto;font-size:11px;padding:3px 8px;border-radius:0}
+.route-name{font-size:14px;color:#111}
+.route-grade{font-size:12px;color:#888;margin-top:2px}
+.route-status{margin-left:auto;font-size:12px;padding:3px 8px;border-radius:0}
 .route-status.done{background:#e8f5e9;color:#2e7d32}
 .route-status.try{background:#fff;border:1.5px solid #222;color:#111}
 .note-item{background:#fff;border:2px solid #222;box-shadow:none;padding:10px 12px}
@@ -297,24 +302,24 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .feed-item{display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:#fff;border:2px solid #222;box-shadow:none;border-radius:0;margin-bottom:10px}
 .feed-item-top{display:flex;justify-content:space-between;align-items:center}
 .feed-item-gym{font-size:12px;color:#111}
-.feed-item-date{font-size:9px;color:#aaa}
+.feed-item-date{font-size:10px;color:#aaa}
 .feed-item-routes{font-size:10px;color:#e63946}
 .feed-item-memo{font-size:10px;color:#666;margin-top:2px}
 .holds-grid{display:flex;flex-wrap:wrap;gap:8px}
 .holds-chip{width:64px;display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:2px solid #222;box-shadow:none;padding:7px 4px;cursor:pointer}
 .holds-chip:active{transform:scale(0.96)}
 .holds-chip-icon{font-size:20px}
-.holds-chip-name{font-size:9px;color:#111;text-align:center;line-height:1.3}
-.holds-chip-time{font-size:8px;color:#999}
+.holds-chip-name{font-size:10px;color:#111;text-align:center;line-height:1.3}
+.holds-chip-time{font-size:10px;color:#999}
 .holds-chip-icon-img{width:32px;height:auto;image-rendering:pixelated}
 .gym-member-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border:2px solid #222;box-shadow:none;background:#fff}
 .gym-member-avatar{width:64px;height:auto;image-rendering:pixelated;flex-shrink:0}
 .gym-member-name{font-size:14px;color:#111}
-.gym-member-streak{font-size:11px;color:#888;margin-top:3px}
+.gym-member-streak{font-size:12px;color:#888;margin-top:3px}
 .gym-member-request-btn{flex-shrink:0;background:#fff;color:#111;border:1.5px solid #111;box-shadow:none;padding:8px 12px;font-size:10px;cursor:pointer;white-space:nowrap}
 .gym-member-request-btn:active{transform:scale(0.96)}
 .gym-member-request-btn.sent{color:#bbb;border-color:#ccc;cursor:default}
-.top-notif-banner{position:fixed;top:-100px;left:50%;transform:translateX(-50%);width:86%;max-width:320px;background:#fff;border:2px solid #111;padding:11px 14px;font-size:11px;color:#111;line-height:1.5;z-index:1000;transition:top 0.3s ease;cursor:pointer}
+.top-notif-banner{position:fixed;top:-100px;left:50%;transform:translateX(-50%);width:86%;max-width:320px;background:#fff;border:2px solid #111;padding:11px 14px;font-size:12px;color:#111;line-height:1.5;z-index:1000;transition:top 0.3s ease;cursor:pointer}
 .top-notif-banner.show{top:14px}
 .discover-add-btn{flex-shrink:0;background:#222;color:#fff;border:2px solid #000;box-shadow:none;padding:7px 10px;font-size:10px;cursor:pointer;white-space:nowrap}
 .discover-add-btn:active{transform:scale(0.96)}
@@ -324,12 +329,12 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .wall-install-icon{width:30px;height:auto;image-rendering:pixelated;flex-shrink:0}
 .wall-install-name{font-size:12px;color:#111}
 .wall-install-meta{font-size:10px;color:#888;margin-top:2px}
-.wall-install-edit-hint{font-size:9px;color:#888;flex-shrink:0}
+.wall-install-edit-hint{font-size:10px;color:#888;flex-shrink:0}
 .wall-share-btn{width:100%;margin-top:16px;padding:11px;background:#222;color:#fff;border:2px solid #000;box-shadow:none;font-size:12px;cursor:pointer}
 .wall-share-btn:active{transform:scale(0.97)}
 
 .friend-tabs{display:flex;gap:8px;padding:0 2px 14px}
-.friend-tab-btn{flex:1;padding:8px 4px;border:2px solid #222;background:#fff;box-shadow:none;cursor:pointer;font-size:11px;color:#111;text-align:center}
+.friend-tab-btn{flex:1;padding:8px 4px;border:2px solid #222;background:#fff;box-shadow:none;cursor:pointer;font-size:12px;color:#111;text-align:center}
 .friend-tab-btn.active{background:#222;color:#fff}
 .friend-tab-panel{display:none}
 .friend-tab-panel.active{display:block}
@@ -338,7 +343,7 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .hold-detail-backdrop.show{display:flex}
 .hold-detail-card{background:#fff;border:2.5px solid #222;box-shadow:none;width:78%;max-width:260px;padding:18px 16px;text-align:center}
 .hold-detail-icon{width:52px;height:auto;image-rendering:pixelated;margin:0 auto 10px}
-.hold-detail-name{font-size:13px;font-weight:400;color:#111;margin-bottom:10px}
+.hold-detail-name{font-size:14px;font-weight:400;color:#111;margin-bottom:10px}
 .hold-detail-row{display:flex;justify-content:space-between;font-size:10px;color:#555;padding:5px 0;border-top:1px solid #eee}
 .hold-detail-row span:first-child{color:#999}
 .hold-detail-close{margin-top:12px;width:100%;padding:8px;border:2px solid #222;background:#fff;cursor:pointer;font-size:10px}
@@ -347,24 +352,24 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .mini-modal-card{background:#fff;border:2.5px solid #222;box-shadow:none;width:82%;max-width:280px;padding:20px 18px;max-height:600px;overflow-y:auto}
 .mini-modal-title{font-size:14px;font-weight:400;color:#111;margin-bottom:4px;text-align:center}
 .mini-modal-sub{font-size:10px;color:#999;text-align:center;margin-bottom:14px}
-.mini-modal-input{width:100%;border:2px solid #222;padding:10px 12px;font-size:13px;font-family:'Galmuri14',monospace;outline:none;margin-bottom:12px}
+.mini-modal-input{width:100%;border:2px solid #222;padding:10px 12px;font-size:14px;font-family:'Galmuri14',monospace;outline:none;margin-bottom:12px}
 .mini-modal-btn{width:100%;padding:10px;background:#222;color:#fff;border:2px solid #000;box-shadow:none;font-size:12px;cursor:pointer}
 .mini-modal-btn:disabled{background:#ccc;border-color:#bbb;box-shadow:none;cursor:not-allowed;color:#eee}
 .mini-modal-btn:active{transform:scale(0.97)}
-.mini-modal-cancel{width:100%;padding:8px;margin-top:8px;background:#fff;border:2px solid #222;font-size:11px;cursor:pointer;color:#555}
+.mini-modal-cancel{width:100%;padding:8px;margin-top:8px;background:#fff;border:2px solid #222;font-size:12px;cursor:pointer;color:#555}
 .mini-modal-divider{display:flex;align-items:center;gap:10px;margin:18px 0 14px;color:#999;font-size:10px}
 .mini-modal-divider::before,.mini-modal-divider::after{content:'';flex:1;height:1px;background:#ddd}
 .walltype-picker{display:flex;gap:8px;margin:8px 0 14px}
 .walltype-opt{flex:1;border:1.5px solid #ddd;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;box-sizing:border-box}
 .walltype-opt img{width:100%;height:40px;object-fit:cover}
-.walltype-opt span{font-size:9px;color:#666;text-align:center}
+.walltype-opt span{font-size:10px;color:#666;text-align:center}
 .walltype-opt.active{border-color:#222;border-width:2px;background:#fafafa}
 .walltype-opt.active span{color:#111}
 .settings-section-label{font-size:10px;color:#999;margin:2px 0 10px}
 .settings-field{margin-bottom:14px}
 .settings-field-label{font-size:10px;color:#666;margin-bottom:5px}
-.settings-field-error{font-size:9px;color:#e63946;min-height:12px;margin-top:4px}
-.settings-field-hint{font-size:9px;color:#aaa;margin-top:5px;line-height:1.4}
+.settings-field-error{font-size:10px;color:#e63946;min-height:12px;margin-top:4px}
+.settings-field-hint{font-size:10px;color:#aaa;margin-top:5px;line-height:1.4}
 .invite-code-box{display:flex;align-items:center;justify-content:space-between;border:2px solid #222;padding:9px 12px;background:#fafafa}
 .invite-code-text{font-size:15px;color:#111;letter-spacing:2px}
 .invite-code-copy-btn{background:#222;color:#fff;border:none;padding:5px 10px;font-size:10px;cursor:pointer}
@@ -378,32 +383,32 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
 .member-pick-avatar{width:28px;height:auto;image-rendering:pixelated}
 .member-pick-name{font-size:12px;color:#111;flex:1}
 .settings-back-link{font-size:10px;color:#999;cursor:pointer;margin-bottom:12px;display:inline-block}
-.confirm-checkbox-row{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:#111;margin:12px 0;cursor:pointer}
+.confirm-checkbox-row{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#111;margin:12px 0;cursor:pointer}
 .confirm-checkbox-row input{margin-top:2px;accent-color:#e63946;width:14px;height:14px;flex-shrink:0}
 .report-reason-list{display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
 .report-reason-item{display:flex;align-items:center;gap:8px;font-size:12px;color:#111;cursor:pointer}
 .report-reason-item input{accent-color:#222;width:14px;height:14px;flex-shrink:0}
-.note-text{font-size:13px;color:#333;line-height:1.7}
-.note-meta{font-size:11px;color:#bbb;margin-top:3px}
+.note-text{font-size:14px;color:#333;line-height:1.7}
+.note-meta{font-size:12px;color:#bbb;margin-top:3px}
 .chalk-log-item{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;border:2px solid #222}
 .chalk-log-avatar{width:32px;height:auto;image-rendering:pixelated;flex-shrink:0}
 .chalk-log-emoji{font-size:18px}
-.chalk-log-name{font-size:13px;color:#111}
-.chalk-log-detail{font-size:11px;color:#888;margin-top:2px}
+.chalk-log-name{font-size:14px;color:#111}
+.chalk-log-detail{font-size:12px;color:#888;margin-top:2px}
 .chalk-log-amt{margin-left:auto;font-size:12px;color:#111;font-family:'Galmuri14',monospace;font-weight:400}
 .item-item{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;border:2px solid #222;box-shadow:none}
 .item-icon-big{font-size:22px}
-.item-name{font-size:13px;color:#111}
-.item-donor{font-size:11px;color:#888;margin-top:2px}
-.item-qty{margin-left:auto;font-size:11px;color:#555;font-family:'Galmuri14',monospace;font-weight:400}
+.item-name{font-size:14px;color:#111}
+.item-donor{font-size:12px;color:#888;margin-top:2px}
+.item-qty{margin-left:auto;font-size:12px;color:#555;font-family:'Galmuri14',monospace;font-weight:400}
 
 /* 메뉴바 */
 .bottomnav{flex-shrink:0;background:#fff;border-top:1px solid #e5e0d3;box-shadow:0 -6px 10px -6px rgba(0,0,0,0.06);display:flex;padding:12px 0 18px;position:relative;z-index:200}
 .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:4px 0;color:#bbb}
-.nav-label{font-family:'Galmuri14',monospace;font-size:11px}
+.nav-label{font-family:'Galmuri14',monospace;font-size:12px}
 .nav-item.active{color:#111}
 .nav-item.active .nav-label{color:#111}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border:2px solid #222;font-size:11px;z-index:999;white-space:nowrap;display:none}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border:2px solid #222;font-size:12px;z-index:999;white-space:nowrap;display:none}
 .toast.show{display:block}
 </style>
 </head>
@@ -501,17 +506,8 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
     <img class="pickup-icon" id="pickupIcon" src="" alt="">
     <div class="px pickup-title">홀드 줍줍!</div>
     <div class="px pickup-name" id="pickupName"></div>
-    <button class="px pickup-btn pickup-btn-primary" onclick="openPickupGymChoice()">지금 설치하기</button>
-    <button class="px pickup-btn" onclick="installPickupLater()">나중에 설치하기</button>
-  </div>
-</div>
-
-<!-- 지금 설치할 암장 선택 모달 -->
-<div class="pickup-backdrop" id="pickupGymBackdrop" onclick="closePickupGymChoice(event)">
-  <div class="pickup-card pickup-gym-card" onclick="event.stopPropagation()">
-    <div class="px pickup-title">어느 암장에 설치할까요?</div>
-    <div id="pickupGymList"></div>
-    <button class="px pickup-btn" onclick="closePickupGymChoice()">취소</button>
+    <div class="px pickup-sub">내 가방에 넣었어요.<br>암장 벽 화면에서 반장에게 보낼 수 있어요</div>
+    <button class="px pickup-btn pickup-btn-primary" onclick="closePickupModal()">확인</button>
   </div>
 </div>
 
@@ -521,8 +517,8 @@ html,body{background:#f0f0f0;display:flex;justify-content:center;min-height:100v
     <div class="px gift-set-title">축하 선물 도착!</div>
     <div class="px gift-set-sub" id="giftSetSub"></div>
     <div class="gift-set-grid" id="giftSetGrid"></div>
-    <button class="px pickup-btn pickup-btn-primary" onclick="openGiftSetGymChoice()">지금 설치하러 가기</button>
-    <button class="px pickup-btn" onclick="installGiftSetLater()">나중에 설치하기</button>
+    <button class="px pickup-btn pickup-btn-primary" onclick="openGiftSetGym()">지금 설치하러 가기</button>
+    <button class="px pickup-btn" onclick="closeGiftSetModal()">나중에 할게요</button>
   </div>
 </div>
 
@@ -602,49 +598,53 @@ const FRIENDS=[
 
 const USER={
   nabiStage:3, chalkCount:12,
+  gymGiftReceived:false, // 첫 암장 개설 선물(계정당 1번)을 받았는지. 데모에서 한 번 보이도록 false
   holds:[
     {icon:'blue', name:'블루 크림프', time:'오늘', place:'더클라임 강남'},
     {icon:'yellow', name:'옐로 저그', time:'2일 전', place:'클라밍고 성수'},
   ],
   gyms:[
-    {id:'g1',name:'더클라임 강남',area:'서울 강남',level:3,chalkPool:247,chalkGoal:400,groupTeeAcquired:true,isPrimary:true,favoritedAt:Date.now(),inviteCode:'482910',description:'강남 최대 규모 클라이밍 암장이에요',
+    {id:'g1',name:'더클라임 강남',area:'서울 강남',level:3,chalkTotal:347,chalkBalance:120,groupTeeAcquired:false,
+      holdBox:[{icon:'green',name:'그린 저그'},{icon:'red',name:'레드 크림프'},{icon:'teal',name:'민트 포켓'}],isPrimary:true,favoritedAt:Date.now(),inviteCode:'482910',description:'강남 최대 규모 클라이밍 암장이에요',
       // Lv.2 건물 + Lv.3 건물 좌측 영역
       hotspot:{l:0,t:55,w:230,h:230},
       floors:[
         {label:'3F',wallType:'slant',
           routes:[{color:'#e63946',name:'레드 루트',grade:'V4',done:true},{color:'#457b9d',name:'블루 루트',grade:'V3',done:false},{color:'#2a9d8f',name:'그린 루트',grade:'V5',done:false}],
-          notes:[{text:'오버행 조심하세요!',author:'관리자',time:'어제'},{text:'수요일 세팅 예정',author:'세터',time:'2일 전'}],
+          notes:[{text:'오버행 조심하세요!',author:'반장',time:'어제'},{text:'수요일 세팅 예정',author:'세터',time:'2일 전'}],
           items:[{icon:'🪢',name:'퀵드로',donor:'하얀나비',time:'3일 전',qty:3}],
           installs:[{icon:'orange',name:'오렌지 포켓',installer:'회색나비',time:'어제'},{icon:'blue',name:'블루 저그',installer:'나',time:'3일 전'}]},
         {label:'2F',wallType:'flat',
           routes:[{color:'#e9c46a',name:'옐로 루트',grade:'V2',done:true},{color:'#8338ec',name:'퍼플 루트',grade:'V3',done:false}],
-          notes:[{text:'만원 권장이에요',author:'회색나비',time:'오늘'},{text:'스트레칭 필수!',author:'관리자',time:'3일 전'}],
-          items:[{icon:'🎽',name:'단체티',donor:'관리자',time:'일주일 전',qty:5}],
-          installs:[{icon:'yellow',name:'옐로 트라이앵글',installer:'관리자',time:'오늘'}]},
+          notes:[{text:'만원 권장이에요',author:'회색나비',time:'오늘'},{text:'스트레칭 필수!',author:'반장',time:'3일 전'}],
+          items:[{icon:'🎽',name:'단체티',donor:'반장',time:'일주일 전',qty:5}],
+          installs:[{icon:'yellow',name:'옐로 트라이앵글',installer:'반장',time:'오늘'}]},
         {label:'1F',wallType:'boulder',
           routes:[{color:'#06d6a0',name:'민트 루트',grade:'V1',done:true},{color:'#ef476f',name:'핑크 루트',grade:'V2',done:true}],
-          notes:[{text:'환영합니다! 🐱',author:'관리자',time:'일주일 전'},{text:'다음 세팅 D-3',author:'세터',time:'오늘'}],
-          items:[{icon:'🧴',name:'핸드크림',donor:'회색나비',time:'2일 전',qty:2},{icon:'🪣',name:'초크통',donor:'관리자',time:'일주일 전',qty:4}],
-          installs:[{icon:'purple',name:'퍼플 스타',installer:'회색나비',time:'2일 전'},{icon:'black',name:'블랙그레이 저그',installer:'초크나비',time:'5일 전'},{icon:'pink',name:'핑크 하트',installer:'관리자',time:'일주일 전'}],
+          notes:[{text:'환영합니다! 🐱',author:'반장',time:'일주일 전'},{text:'다음 세팅 D-3',author:'세터',time:'오늘'}],
+          items:[{icon:'🧴',name:'핸드크림',donor:'회색나비',time:'2일 전',qty:2},{icon:'🪣',name:'초크통',donor:'반장',time:'일주일 전',qty:4}],
+          installs:[{icon:'purple',name:'퍼플 스타',installer:'회색나비',time:'2일 전'},{icon:'black',name:'블랙그레이 저그',installer:'초크나비',time:'5일 전'},{icon:'pink',name:'핑크 하트',installer:'반장',time:'일주일 전'}],
           chalkLog:[{name:'나',amt:5,time:'어제',stage:3},{name:'회색나비',amt:12,time:'3일 전',stage:3}]}
       ],
       members:[{id:'m1',name:'까만나비',stage:1,streak:3,floor:'1F'},{id:'m2',name:'회색나비',stage:2,streak:7,floor:'3F'},{id:'m3',name:'나',stage:3,streak:3,isMe:true,isLeader:true,floor:'3F'}]},
-    {id:'g2',name:'클라밍고 성수',area:'서울 성수',level:5,chalkPool:380,chalkGoal:400,groupTeeAcquired:true,isPrimary:false,inviteCode:'119284',description:'주말마다 세팅 바뀌는 성수 암장',
+    {id:'g2',name:'클라밍고 성수',area:'서울 성수',level:5,chalkTotal:1080,chalkBalance:210,groupTeeAcquired:true,
+      holdBox:[{icon:'purple',name:'퍼플 저그'}],isPrimary:false,inviteCode:'119284',description:'주말마다 세팅 바뀌는 성수 암장',
       // Lv.5 건물 우측 영역
       hotspot:{l:214,t:10,w:146,h:260},
       floors:[
-        {label:'5F',wallType:'slant',routes:[{color:'#e63946',name:'레드 슬랩',grade:'V6',done:false}],notes:[{text:'⚠️ 상급 전용',author:'관리자',time:'어제'}],items:[{icon:'⚠️',name:'경고표지',donor:'관리자',time:'일주일 전',qty:1}]},
+        {label:'5F',wallType:'slant',routes:[{color:'#e63946',name:'레드 슬랩',grade:'V6',done:false}],notes:[{text:'⚠️ 상급 전용',author:'반장',time:'어제'}],items:[{icon:'⚠️',name:'경고표지',donor:'반장',time:'일주일 전',qty:1}]},
         {label:'4F',wallType:'boulder',routes:[{color:'#8338ec',name:'퍼플 루프',grade:'V5',done:false}],notes:[{text:'세팅 새로 했어요',author:'세터',time:'오늘'}],items:[{icon:'🧤',name:'장갑',donor:'분홍나비',time:'3일 전',qty:2}]},
-        {label:'3F',wallType:'flat',routes:[{color:'#2a9d8f',name:'그린 루트',grade:'V3',done:true}],notes:[{text:'인기 루트!',author:'초크나비',time:'어제'}],items:[{icon:'🎽',name:'단체티',donor:'관리자',time:'5일 전',qty:3}]},
-        {label:'2F',wallType:'slant',routes:[{color:'#457b9d',name:'블루 루트',grade:'V2',done:true}],notes:[{text:'연습하기 좋아요',author:'관리자',time:'2일 전'}],items:[{icon:'👟',name:'클라이밍화',donor:'초크나비',time:'일주일 전',qty:1}]},
-        {label:'1F',wallType:'flat',routes:[{color:'#06d6a0',name:'민트 루트',grade:'V1',done:true}],notes:[{text:'환영합니다! 🐱',author:'관리자',time:'일주일 전'}],items:[{icon:'🧴',name:'핸드크림',donor:'관리자',time:'3일 전',qty:3},{icon:'🪣',name:'초크통',donor:'분홍나비',time:'2일 전',qty:6}],installs:[{icon:'blue',name:'블루 저그',installer:'분홍나비',time:'오늘'},{icon:'orange',name:'오렌지 포켓',installer:'초크나비',time:'어제'}],chalkLog:[{name:'나',amt:3,time:'오늘',stage:3},{name:'분홍나비',amt:20,time:'어제',stage:2}]}
+        {label:'3F',wallType:'flat',routes:[{color:'#2a9d8f',name:'그린 루트',grade:'V3',done:true}],notes:[{text:'인기 루트!',author:'초크나비',time:'어제'}],items:[{icon:'🎽',name:'단체티',donor:'반장',time:'5일 전',qty:3}]},
+        {label:'2F',wallType:'slant',routes:[{color:'#457b9d',name:'블루 루트',grade:'V2',done:true}],notes:[{text:'연습하기 좋아요',author:'반장',time:'2일 전'}],items:[{icon:'👟',name:'클라이밍화',donor:'초크나비',time:'일주일 전',qty:1}]},
+        {label:'1F',wallType:'flat',routes:[{color:'#06d6a0',name:'민트 루트',grade:'V1',done:true}],notes:[{text:'환영합니다! 🐱',author:'반장',time:'일주일 전'}],items:[{icon:'🧴',name:'핸드크림',donor:'반장',time:'3일 전',qty:3},{icon:'🪣',name:'초크통',donor:'분홍나비',time:'2일 전',qty:6}],installs:[{icon:'blue',name:'블루 저그',installer:'분홍나비',time:'오늘'},{icon:'orange',name:'오렌지 포켓',installer:'초크나비',time:'어제'}],chalkLog:[{name:'나',amt:3,time:'오늘',stage:3},{name:'분홍나비',amt:20,time:'어제',stage:2}]}
       ],
-      members:[{id:'m1',name:'나',stage:3,streak:3,isMe:true,isLeader:true,floor:'1F'},{id:'m2',name:'초크나비',stage:2,streak:1,floor:'3F'},{id:'m3',name:'분홍나비',stage:4,streak:8,floor:'1F'}]},
-    {id:'g3',name:'비스킷 홍대',area:'서울 홍대',level:1,chalkPool:89,chalkGoal:400,groupTeeAcquired:false,isPrimary:false,inviteCode:'703556',description:'초보자 환영하는 홍대 작은 암장',
+      members:[{id:'m1',name:'나',stage:3,streak:3,isMe:true,floor:'1F'},{id:'m2',name:'초크나비',stage:2,streak:1,isLeader:true,floor:'3F'},{id:'m3',name:'분홍나비',stage:4,streak:8,floor:'1F'},{id:'m4',name:'회색나비',stage:3,streak:7,floor:'4F'},{id:'m5',name:'까만나비',stage:1,streak:1,floor:'5F'}]},
+    {id:'g3',name:'비스킷 홍대',area:'서울 홍대',level:1,chalkTotal:89,chalkBalance:59,groupTeeAcquired:false,
+      holdBox:[],isPrimary:false,inviteCode:'703556',description:'초보자 환영하는 홍대 작은 암장',
       // Lv.1 컨테이너 좌하단
       hotspot:{l:2,t:305,w:125,h:110},
       floors:[
-        {label:'1F',wallType:'flat',routes:[{color:'#ef476f',name:'핑크 루트',grade:'V1',done:true},{color:'#06d6a0',name:'민트 루트',grade:'V1',done:false}],notes:[{text:'환영해요! 🐱',author:'관리자',time:'일주일 전'},{text:'초보 대환영',author:'민트나비',time:'3일 전'}],items:[{icon:'🧴',name:'핸드크림',donor:'민트나비',time:'어제',qty:1},{icon:'🪣',name:'초크통',donor:'관리자',time:'일주일 전',qty:2}],installs:[{icon:'pink',name:'핑크 하트',installer:'민트나비',time:'3일 전'}],chalkLog:[{name:'민트나비',amt:10,time:'어제',stage:1},{name:'나',amt:5,time:'3일 전',stage:3}]}
+        {label:'1F',wallType:'flat',routes:[{color:'#ef476f',name:'핑크 루트',grade:'V1',done:true},{color:'#06d6a0',name:'민트 루트',grade:'V1',done:false}],notes:[{text:'환영해요! 🐱',author:'반장',time:'일주일 전'},{text:'초보 대환영',author:'민트나비',time:'3일 전'}],items:[{icon:'🧴',name:'핸드크림',donor:'민트나비',time:'어제',qty:1},{icon:'🪣',name:'초크통',donor:'반장',time:'일주일 전',qty:2}],installs:[{icon:'pink',name:'핑크 하트',installer:'민트나비',time:'3일 전'}],chalkLog:[{name:'민트나비',amt:10,time:'어제',stage:1},{name:'나',amt:5,time:'3일 전',stage:3}]}
       ],
       members:[{id:'m1',name:'나',stage:3,streak:3,isMe:true,isLeader:true,floor:'1F'},{id:'m2',name:'민트나비',stage:1,streak:2,floor:'1F'}]},
   ]
@@ -819,6 +819,22 @@ const NABI_DEFAULT = NABI[NABI_STAGE_IDX] || NABI[0];
 // 나비 성장 단계 이름 (초크가루 테마 진행형) - 필요하면 여기서 이름만 바꾸면 전체 반영됨
 const NABI_STAGE_NAMES = ['Fresh Nabi','Dusted Nabi','Powdered Nabi','Coated Nabi','Caked Nabi'];
 
+// 사용자가 입력한 글(암장 이름, 게시판 글, 나비 이름 등)을 화면에 넣기 전에 HTML로 해석되지 않게 바꿈
+function esc(v){
+  return String(v==null?'':v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ── 암장 규칙 (12/31 결정, 서버는 P9에서 같은 값으로) ─────────────────
+// 누적 기부 꼬집이 아래 값에 닿으면 암장이 한 단계 오르고 층(벽)이 하나 늘어남. 인덱스 = 현재 레벨-1
+const GYM_LEVEL_THRESHOLDS = [0, 100, 300, 600, 1000];
+const GYM_MAX_LEVEL = GYM_LEVEL_THRESHOLDS.length;
+const GYM_MAX_COUNT = 8;        // 한 사람이 속할 수 있는 암장 수
+const HOLD_PRICE = 3;           // 반장이 암장 잔액으로 홀드 1개를 살 때 드는 꼬집
+const DAILY_PICKUP_COUNT = 3;   // 마을 길에 하루에 놓이는 홀드 수
+const GROUP_TEE_MIN_MEMBERS = 5;
+function nextLevelThreshold(g){ return GYM_LEVEL_THRESHOLDS[g.level] ?? null; } // 최고 레벨이면 null
+function amLeader(g){ const me = (g && g.members||[]).find(m=>m.isMe); return !!(me && me.isLeader); }
+
 function init(){
   document.getElementById('iconJoinGym').src = ICON_JOIN_GYM;
   document.getElementById('iconAddFriend').src = ICON_ADD_FRIEND;
@@ -854,7 +870,7 @@ function init(){
         <div class="gym-card-img-wrap">
           <img src="${GYM_BUILDING_IMG[gym.level]||GYM_BUILDING_IMG[1]}" style="width:${w}px;height:${h}px" />
         </div>
-        <div class="px gym-card-name">${gym.isPrimary ? `<img class="gym-card-fav-badge" src="${ICON_FAVORITE}" alt="즐겨찾기">` : ''}${gym.name}</div>`;
+        <div class="px gym-card-name">${gym.isPrimary ? `<img class="gym-card-fav-badge" src="${ICON_FAVORITE}" alt="즐겨찾기">` : ''}${esc(gym.name)}</div>`;
       gymRow.appendChild(card);
     });
   }
@@ -878,8 +894,8 @@ function init(){
         setTimeout(()=>openFriendProfile(fr), 140);
       };
       cell.innerHTML = `
-        <img src="${NABI[stageIdx]}" alt="${fr.name}" style="width:56px;height:auto" />
-        <div class="px friend-cell-name">${fr.name}</div>`;
+        <img src="${NABI[stageIdx]}" alt="${esc(fr.name)}" style="width:56px;height:auto" />
+        <div class="px friend-cell-name">${esc(fr.name)}</div>`;
       friendGrid.appendChild(cell);
     });
   }
@@ -887,38 +903,66 @@ function init(){
 }
 
 // ── 마을 거리 홀드 아이템 줍줍 시스템 ──────────────────────────
-let PENDING_PICKUP_HOLD = null;
+// 하루에 DAILY_PICKUP_COUNT개가 놓이고, 주운 건 그날 다시 나오지 않음.
+// TODO(P9): 지금은 화면 임시 저장(localStorage). 서버가 하루 3개 횟수와 가방을 저장하면 그 값으로 바꿈
+const PICKUP_STORE_KEY = 'chewrock_street_pickups';
 function randomHoldItem(){
   const keys = Object.keys(HOLD_ICONS);
   const key = keys[Math.floor(Math.random()*keys.length)];
   const names = {orange:'오렌지 포켓',black:'블랙 크림프',purple:'퍼플 저그',yellow:'옐로 트라이앵글',blue:'블루 크림프',pink:'핑크 저그',red:'레드 크림프',green:'그린 저그',teal:'민트 포켓',white:'화이트 크림프',gray:'그레이 저그',jeju1:'한라산 홀드',jeju2:'스노클마스크 홀드',jeju3:'감귤 홀드',jeju4:'돌하르방 홀드',jeju5:'갈치 홀드',jeju6:'주상절리 홀드'};
   return {icon:key, name:names[key] || (key+' 홀드')};
 }
+function todayKey(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function loadTodayPickups(){
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(PICKUP_STORE_KEY) || 'null'); } catch(e) {}
+  if(!st || st.date !== todayKey() || !Array.isArray(st.items)){
+    const count = DAILY_PICKUP_COUNT;
+    const segment = 90 / count;
+    st = {date:todayKey(), items:[...Array(count)].map((_,i)=>({
+      ...randomHoldItem(),
+      left: 6 + segment*i + Math.random()*Math.max(segment-8, 4), // % - 균등 분산 + 약간의 랜덤
+      bottom: 75 + Math.random()*55,                              // px - 건물 1층 구역(이름 라벨 위)
+      picked:false,
+    }))};
+    saveTodayPickups(st);
+  }
+  return st;
+}
+function saveTodayPickups(st){
+  try { localStorage.setItem(PICKUP_STORE_KEY, JSON.stringify(st)); } catch(e) {}
+}
 function renderStreetPickups(){
   const layer = document.getElementById('streetPickupLayer');
   if(!layer) return;
   layer.innerHTML = '';
-  const count = 2 + Math.floor(Math.random()*2); // 2~3개
-  for(let i=0;i<count;i++){
-    const item = randomHoldItem();
+  const st = loadTodayPickups();
+  st.items.forEach((item, i)=>{
+    if(item.picked) return;
     const img = document.createElement('img');
     img.className = 'street-pickup-item';
     img.src = HOLD_ICONS[item.icon];
     img.alt = item.name;
     img.title = item.name;
-    const segment = 90 / count;
-    const left = 6 + segment*i + Math.random()*Math.max(segment-8, 4); // % - 균등 분산 + 약간의 랜덤
-    const bottom = 75 + Math.random()*55; // px - 건물 1층 구역(이름 라벨 위)에만 뿌려지도록 제한
-    img.style.left = left+'%';
-    img.style.bottom = bottom+'px';
+    img.style.left = item.left+'%';
+    img.style.bottom = item.bottom+'px';
     img.style.animationDelay = (Math.random()*1.5)+'s';
-    img.onclick = ()=>pickupStreetItem(item, img);
+    img.onclick = ()=>pickupStreetItem(i, img);
     layer.appendChild(img);
-  }
+  });
 }
-function pickupStreetItem(item, el){
+function pickupStreetItem(i, el){
+  const st = loadTodayPickups();
+  const item = st.items[i];
+  if(!item || item.picked) return;
+  item.picked = true;
+  saveTodayPickups(st);
   el.remove();
-  PENDING_PICKUP_HOLD = item;
+  if(!USER.holds) USER.holds = [];
+  USER.holds.push({icon:item.icon, name:item.name, time:'방금', place:''});
   document.getElementById('pickupIcon').src = HOLD_ICONS[item.icon];
   document.getElementById('pickupName').textContent = item.name;
   document.getElementById('pickupBackdrop').classList.add('show');
@@ -926,102 +970,39 @@ function pickupStreetItem(item, el){
 function closePickupModal(e){
   if(e && e.target !== document.getElementById('pickupBackdrop')) return;
   document.getElementById('pickupBackdrop').classList.remove('show');
-  PENDING_PICKUP_HOLD = null;
-}
-function installPickupLater(){
-  if(!PENDING_PICKUP_HOLD) return;
-  if(!USER.holds) USER.holds = [];
-  USER.holds.push({icon:PENDING_PICKUP_HOLD.icon, name:PENDING_PICKUP_HOLD.name, time:'방금', place:''});
-  toast2(`🎒 ${PENDING_PICKUP_HOLD.name}을(를) 보관함에 저장했어요. 나중에 벽에서 설치할 수 있어요`);
-  document.getElementById('pickupBackdrop').classList.remove('show');
-  PENDING_PICKUP_HOLD = null;
-}
-function openPickupGymChoice(){
-  if(!PENDING_PICKUP_HOLD) return;
-  document.getElementById('pickupBackdrop').classList.remove('show');
-  const list = document.getElementById('pickupGymList');
-  if(!USER.gyms || USER.gyms.length === 0){
-    list.innerHTML = `<div class="px" style="text-align:center;color:#bbb;font-size:11px;padding:16px 0">가입한 암장이 없어요</div>`;
-  } else {
-    list.innerHTML = USER.gyms.map((g,gi)=>
-      `<div class="pickup-gym-item" onclick="choosePickupGym(${gi})">
-        <img class="hold-picker-icon" src="${HOLD_ICONS[PENDING_PICKUP_HOLD.icon]}" alt="" style="width:26px;height:26px">
-        <div class="px pickup-gym-name">${g.name}</div>
-      </div>`
-    ).join('');
-  }
-  document.getElementById('pickupGymBackdrop').classList.add('show');
-}
-function closePickupGymChoice(e){
-  if(e && e.target !== document.getElementById('pickupGymBackdrop')) return;
-  document.getElementById('pickupGymBackdrop').classList.remove('show');
-}
-function choosePickupGym(gymIdx){
-  if(!PENDING_PICKUP_HOLD) return;
-  const gym = USER.gyms[gymIdx];
-  if(!USER.holds) USER.holds = [];
-  USER.holds.push({icon:PENDING_PICKUP_HOLD.icon, name:PENDING_PICKUP_HOLD.name, time:'방금', place:gym.name});
-  document.getElementById('pickupGymBackdrop').classList.remove('show');
-  const holdName = PENDING_PICKUP_HOLD.name;
-  PENDING_PICKUP_HOLD = null;
-  toast2(`🪨 ${holdName}을(를) ${gym.name}에 설치하러 가요!`);
-  setTimeout(()=>openGym(gymIdx), 300);
 }
 
-// ── 신규 암장 생성 축하 - 홀드 세트 선물 이벤트 ──────────────────────
-let PENDING_GIFT_GYM_NAME = null;
-let PENDING_GIFT_SET = null;
-function triggerGymCreateGift(newGymName){
+// ── 첫 암장 개설 선물 - 계정당 1번, 새 암장의 홀드 보관함으로 ─────────
+// TODO(P9): 받았는지 여부는 서버가 계정에 저장 (지금은 화면 목업 값 USER.gymGiftReceived)
+let PENDING_GIFT_GYM_ID = null;
+function triggerGymCreateGift(gym){
   const colors = Object.keys(HOLD_SETS);
   const color = colors[Math.floor(Math.random()*colors.length)];
-  const fullSet = HOLD_SETS[color];
-  const set = fullSet.slice(0, 10); // 선물 세트는 최대 10개까지만, 나머지는 마을 줍줍으로 만날 수 있음
-  PENDING_GIFT_GYM_NAME = newGymName;
-  PENDING_GIFT_SET = set;
+  const set = HOLD_SETS[color].slice(0, 10); // 선물 세트는 10개
+  if(!gym.holdBox) gym.holdBox = [];
+  set.forEach(h=>gym.holdBox.push({icon:h.icon, name:h.name}));
+  USER.gymGiftReceived = true;
+  PENDING_GIFT_GYM_ID = gym.id;
   const colorLabels = {red:'레드', orange:'오렌지', blue:'블루', green:'그린', yellow:'옐로', purple:'퍼플', pink:'핑크', black:'블랙', white:'화이트', gray:'그레이', teal:'민트', mint:'민트'};
-  document.getElementById('giftSetSub').textContent = `${newGymName} 개설을 축하하며 ${colorLabels[color]||color} 홀드 세트 ${set.length}개를 선물로 드려요!`;
+  document.getElementById('giftSetSub').textContent = `첫 암장 ${gym.name} 개설을 축하하며 ${colorLabels[color]||color} 홀드 ${set.length}개를 암장 보관함에 넣어드렸어요!`;
   document.getElementById('giftSetGrid').innerHTML = set.map(h=>
-    `<div class="gift-set-item"><img src="${HOLD_ICONS[h.icon]}" alt="${h.name}"><span>${h.name}</span></div>`
+    `<div class="gift-set-item"><img src="${HOLD_ICONS[h.icon]}" alt="${esc(h.name)}"><span>${esc(h.name)}</span></div>`
   ).join('');
   document.getElementById('giftSetBackdrop').classList.add('show');
 }
 function closeGiftSetModal(e){
   if(e && e.target !== document.getElementById('giftSetBackdrop')) return;
   document.getElementById('giftSetBackdrop').classList.remove('show');
-  PENDING_GIFT_GYM_NAME = null;
-  PENDING_GIFT_SET = null;
+  PENDING_GIFT_GYM_ID = null;
 }
-function installGiftSetLater(){
-  if(!PENDING_GIFT_SET) return;
-  addGiftSetToInventory('');
-  document.getElementById('giftSetBackdrop').classList.remove('show');
-  toast2(`🎒 홀드 세트를 보관함에 저장했어요. 나중에 벽에서 설치할 수 있어요`);
-  PENDING_GIFT_GYM_NAME = null;
-  PENDING_GIFT_SET = null;
-}
-function openGiftSetGymChoice(){
-  if(!PENDING_GIFT_SET) return;
-  const gymIdx = USER.gyms.findIndex(g=>g.name===PENDING_GIFT_GYM_NAME);
-  addGiftSetToInventory(PENDING_GIFT_GYM_NAME);
-  document.getElementById('giftSetBackdrop').classList.remove('show');
-  const gymName = PENDING_GIFT_GYM_NAME;
-  PENDING_GIFT_GYM_NAME = null;
-  PENDING_GIFT_SET = null;
-  toast2(`🎁 홀드 세트를 ${gymName}에 설치하러 가요!`);
-  setTimeout(()=>{ if(gymIdx>=0) openGym(gymIdx); }, 300);
-}
-function addGiftSetToInventory(place){
-  if(!PENDING_GIFT_SET) return;
-  if(!USER.holds) USER.holds = [];
-  PENDING_GIFT_SET.forEach(h=>{
-    USER.holds.push({icon:h.icon, name:h.name, time:'방금', place:place||''});
-  });
+function openGiftSetGym(){
+  const gymIdx = USER.gyms.findIndex(g=>g.id===PENDING_GIFT_GYM_ID);
+  closeGiftSetModal();
+  if(gymIdx>=0) setTimeout(()=>openGym(gymIdx), 200);
 }
 
 
 let CURRENT_GYM=null;
-// TODO: 실제 서비스 연동 시 로그인된 사용자의 관리자 권한 여부로 교체
-const IS_ADMIN = true;
 let CURRENT_BOARD_FLOOR = null;
 let CURRENT_BOARD_RENDER = null;
 let CURRENT_BOARD_LIST_EL = null;
@@ -1048,14 +1029,17 @@ function openGym(idx){
   fixed.innerHTML='';
   const ch=document.createElement('div');
   ch.className='chalk-header';
-  const pct=Math.min(g.chalkPool/g.chalkGoal*100,100);
+  // 진행바 = 누적 기부(줄지 않음) 기준, 다음 층이 열리는 값까지
+  const nextAt = nextLevelThreshold(g);
+  const prevAt = GYM_LEVEL_THRESHOLDS[g.level-1] || 0;
+  const pct = nextAt==null ? 100 : Math.min((g.chalkTotal-prevAt)/(nextAt-prevAt)*100, 100);
   const allItems = g.floors.flatMap(f=>f.items||[]);
-  ch.innerHTML=`<div class="chalk-header-info" style="flex:0 1 96px;min-width:0"><div class="px chalk-header-count" style="font-size:12px;color:#111;margin-bottom:4px;white-space:nowrap"><img src="${ICON_CHALK}" alt="쵸크" class="chalk-piece-icon">${g.chalkPool}꼬집</div><div style="background:#f0f0f0;height:7px;border-radius:0;border:1.5px solid #222;overflow:hidden"><div style="width:${pct}%;height:100%;background:#222"></div></div></div><div class="px" style="font-size:12px;color:#bbb">/${g.chalkGoal}</div><div class="chalk-header-itembtn" style="margin-left:auto"><img src="${ICON_FRIENDS}" alt="암장 친구"></div><div class="chalk-header-itembtn"><img src="${ICON_ITEMBOX}" alt="아이템함"></div><div class="group-tee${g.groupTeeAcquired?' acquired':''}">${g.groupTeeAcquired?'<div class="group-tee-check">✓</div>':''}<img src="${ICON_GROUPTEE}" alt="단체티"></div>`;
+  ch.innerHTML=`<div class="chalk-header-info" style="flex:0 1 96px;min-width:0"><div class="px chalk-header-count" style="font-size:12px;color:#111;margin-bottom:4px;white-space:nowrap"><img src="${ICON_CHALK}" alt="쵸크" class="chalk-piece-icon">${g.chalkTotal}꼬집</div><div style="background:#f0f0f0;height:7px;border-radius:0;border:1.5px solid #222;overflow:hidden"><div style="width:${pct}%;height:100%;background:#222"></div></div></div><div class="px" style="font-size:12px;color:#bbb">${nextAt==null ? 'MAX' : '/'+nextAt}</div><div class="chalk-header-itembtn" style="margin-left:auto"><img src="${ICON_FRIENDS}" alt="암장 멤버"></div><div class="chalk-header-itembtn"><img src="${ICON_ITEMBOX}" alt="아이템함"></div><div class="group-tee${g.groupTeeAcquired?' acquired':''}">${g.groupTeeAcquired?'<div class="group-tee-check">✓</div>':''}<img src="${ICON_GROUPTEE}" alt="단체티"></div>`;
   ch.querySelector('.chalk-header-info').onclick=()=>openChalkInfo(g);
   const chBtns = ch.querySelectorAll('.chalk-header-itembtn');
   chBtns[0].onclick=()=>openGymMembers(g);
   chBtns[1].onclick=()=>openItems(allItems);
-  ch.querySelector('.group-tee').onclick=()=>toast2(g.groupTeeAcquired ? '이미 받은 단체티예요!' : '단체티 기능 준비 중!');
+  ch.querySelector('.group-tee').onclick=()=>toast2(g.groupTeeAcquired ? '이미 받은 단체티예요!' : `암장 멤버가 ${GROUP_TEE_MIN_MEMBERS}명이 되면 단체티를 받아요`);
   fixed.appendChild(ch);
 
   // 시작 층: 항상 1층(맨 아래)부터, 계단으로 위층으로 올라가는 흐름
@@ -1131,19 +1115,18 @@ function openGymSettings(){
   const g = CURRENT_GYM;
   if(!g) return;
   if(!g.inviteCode) g.inviteCode = String(Math.floor(100000+Math.random()*900000));
-  const me = (g.members||[]).find(m=>m.isMe);
-  const isLeader = !!(me && me.isLeader);
+  const isLeader = amLeader(g);
   openMiniModal(`
     <div class="px mini-modal-title">암장 셋팅</div>
     <div class="px settings-section-label">기본 정보</div>
     <div class="settings-field">
       <div class="px settings-field-label">암장 이름</div>
-      <input type="text" class="mini-modal-input" id="gymSettingsName" maxlength="10" value="${g.name}">
+      <input type="text" class="mini-modal-input" id="gymSettingsName" maxlength="20" value="${esc(g.name)}">
       <div class="px settings-field-error" id="gymSettingsNameError"></div>
     </div>
     <div class="settings-field">
       <div class="px settings-field-label">암장 소개</div>
-      <input type="text" class="mini-modal-input" id="gymSettingsDesc" maxlength="20" placeholder="암장을 소개해주세요" value="${g.description||''}">
+      <input type="text" class="mini-modal-input" id="gymSettingsDesc" maxlength="20" placeholder="암장을 소개해주세요" value="${esc(g.description)}">
     </div>
     <div class="settings-field">
       <div class="px settings-field-label">초대 코드</div>
@@ -1158,7 +1141,7 @@ function openGymSettings(){
     ${isLeader ? `
     <div class="settings-divider"></div>
     <div class="px settings-section-label">반장의 권한</div>
-    <button class="px settings-action-btn" onclick="openTransferLeader()">반장 넘기기</button>
+    <!-- 반장 넘기기는 2.0에서 (12/31 결정). openTransferLeader()는 남겨둠 -->
     <button class="px settings-action-btn" onclick="openKickMember()">강퇴</button>
     <button class="px settings-action-btn danger" onclick="openCloseGymConfirm()">암장 영업 종료</button>
     ` : ''}
@@ -1209,11 +1192,11 @@ function openTransferLeader(){
     ? others.map(m=>{
         const stageIdx = Math.min((m.stage||1)-1, 4);
         return `<div class="member-pick-item" onclick="doTransferLeader('${m.id}')">
-          <img class="member-pick-avatar" src="${NABI[stageIdx]}" alt="${m.name}">
-          <div class="px member-pick-name">${m.name}</div>
+          <img class="member-pick-avatar" src="${NABI[stageIdx]}" alt="${esc(m.name)}">
+          <div class="px member-pick-name">${esc(m.name)}</div>
         </div>`;
       }).join('')
-    : `<div class="px" style="text-align:center;color:#bbb;font-size:11px;padding:16px 0">넘길 수 있는 멤버가 없어요</div>`;
+    : `<div class="px" style="text-align:center;color:#bbb;font-size:12px;padding:16px 0">넘길 수 있는 멤버가 없어요</div>`;
   openMiniModal(`
     <div class="px settings-back-link" onclick="openGymSettings()">← 뒤로</div>
     <div class="px mini-modal-title">반장 넘기기</div>
@@ -1238,11 +1221,11 @@ function openKickMember(){
     ? others.map(m=>{
         const stageIdx = Math.min((m.stage||1)-1, 4);
         return `<div class="member-pick-item" onclick="openKickReason('${m.id}')">
-          <img class="member-pick-avatar" src="${NABI[stageIdx]}" alt="${m.name}">
-          <div class="px member-pick-name">${m.name}</div>
+          <img class="member-pick-avatar" src="${NABI[stageIdx]}" alt="${esc(m.name)}">
+          <div class="px member-pick-name">${esc(m.name)}</div>
         </div>`;
       }).join('')
-    : `<div class="px" style="text-align:center;color:#bbb;font-size:11px;padding:16px 0">강퇴할 멤버가 없어요</div>`;
+    : `<div class="px" style="text-align:center;color:#bbb;font-size:12px;padding:16px 0">강퇴할 멤버가 없어요</div>`;
   openMiniModal(`
     <div class="px settings-back-link" onclick="openGymSettings()">← 뒤로</div>
     <div class="px mini-modal-title">강퇴</div>
@@ -1256,7 +1239,7 @@ function openKickReason(memberId){
   if(!target) return;
   openMiniModal(`
     <div class="px settings-back-link" onclick="openKickMember()">← 뒤로</div>
-    <div class="px mini-modal-title">${target.name} 강퇴</div>
+    <div class="px mini-modal-title">${esc(target.name)} 강퇴</div>
     <div class="px mini-modal-sub">강퇴 사유를 적어주세요</div>
     <input type="text" class="mini-modal-input" id="kickReasonInput" placeholder="예: 장기간 미출석, 부적절한 행동 등" maxlength="40">
     <button class="px mini-modal-btn" style="background:#e63946;border-color:#e63946" onclick="doKickMember('${memberId}')">강퇴하기</button>
@@ -1280,7 +1263,7 @@ function openCloseGymConfirm(){
   openMiniModal(`
     <div class="px settings-back-link" onclick="openGymSettings()">← 뒤로</div>
     <div class="px mini-modal-title">암장 영업 종료</div>
-    <div class="px mini-modal-sub">${g.name}을(를) 영구적으로 종료해요</div>
+    <div class="px mini-modal-sub">${esc(g.name)}을(를) 영구적으로 종료해요</div>
     <label class="confirm-checkbox-row">
       <input type="checkbox" id="closeGymCheck" onchange="document.getElementById('closeGymBtn').disabled=!this.checked">
       <span>종료하면 모든 기록과 데이터가 사라지고 복구할 수 없다는 것을 확인했어요</span>
@@ -1331,29 +1314,29 @@ function openFriendProfile(fr){
     ? fr.feed.map(f=>`
         <div class="feed-item">
           <div class="feed-item-top">
-            <div class="px feed-item-gym">${f.gym}</div>
+            <div class="px feed-item-gym">${esc(f.gym)}</div>
             <div class="px feed-item-date">${f.date}</div>
           </div>
           <div class="px feed-item-routes">🧗 ${f.routes}개 루트 완등</div>
-          ${f.memo ? `<div class="px feed-item-memo">${f.memo}</div>` : ''}
+          ${f.memo ? `<div class="px feed-item-memo">${esc(f.memo)}</div>` : ''}
         </div>`).join('')
-    : `<div class="px" style="text-align:center;color:#bbb;font-size:11px;padding:20px 0">아직 기록이 없어요</div>`;
+    : `<div class="px" style="text-align:center;color:#bbb;font-size:12px;padding:20px 0">아직 기록이 없어요</div>`;
 
   CURRENT_FRIEND_HOLDS = fr.holds||[];
   const holdsHtml = (fr.holds && fr.holds.length)
     ? `<div class="holds-grid">${fr.holds.map((h,hi)=>`
         <div class="holds-chip" onclick="openHoldDetail(${hi})">
-          <img class="holds-chip-icon-img" src="${HOLD_ICONS[h.icon]}" alt="${h.name}">
-          <div class="px holds-chip-name">${h.name}</div>
+          <img class="holds-chip-icon-img" src="${HOLD_ICONS[h.icon]}" alt="${esc(h.name)}">
+          <div class="px holds-chip-name">${esc(h.name)}</div>
           <div class="px holds-chip-time">${h.time}</div>
         </div>`).join('')}</div>`
-    : `<div class="px" style="text-align:center;color:#bbb;font-size:11px;padding:20px 0">아직 주운 홀드가 없어요</div>`;
+    : `<div class="px" style="text-align:center;color:#bbb;font-size:12px;padding:20px 0">아직 주운 홀드가 없어요</div>`;
 
   const html = `
     <div class="friend-profile-head">
       <div class="friend-profile-avatar-col">
         <div class="friend-profile-avatar-wrap">
-          <img src="${NABI_FRONT[stageIdx]}" alt="${fr.name}" style="width:86px;height:auto" />
+          <img src="${NABI_FRONT[stageIdx]}" alt="${esc(fr.name)}" style="width:86px;height:auto" />
           <!-- 나중에 친구 캐릭터가 아이템(악세서리)을 착용하면 여기에 표시할 예정. 지금은 숨김 -->
           ${false && fr.accessory ? `<div class="friend-profile-accessory">${fr.accessory}</div>` : ''}
         </div>
@@ -1390,17 +1373,23 @@ function openHoldDetail(i){
   const h=CURRENT_FRIEND_HOLDS[i];
   if(!h) return;
   document.getElementById('holdDetailCard').innerHTML=`
-    <img class="hold-detail-icon" src="${HOLD_ICONS[h.icon]}" alt="${h.name}">
-    <div class="px hold-detail-name">${h.name}</div>
-    <div class="hold-detail-row"><span>언제</span><span>${h.time}</span></div>
-    <div class="hold-detail-row"><span>어디서</span><span>${h.place||'-'}</span></div>
-    <div class="hold-detail-row"><span>무엇을</span><span>${h.name}</span></div>
+    <img class="hold-detail-icon" src="${HOLD_ICONS[h.icon]}" alt="${esc(h.name)}">
+    <div class="px hold-detail-name">${esc(h.name)}</div>
+    <div class="hold-detail-row"><span>언제</span><span>${esc(h.time)}</span></div>
+    <div class="hold-detail-row"><span>어디서</span><span>${esc(h.place||'-')}</span></div>
+    <div class="hold-detail-row"><span>무엇을</span><span>${esc(h.name)}</span></div>
     <button class="px hold-detail-close" onclick="closeHoldDetail()">닫기</button>
   `;
   document.getElementById('holdDetailBackdrop').classList.add('show');
 }
 function closeHoldDetail(e){ if(e&&e.target!==document.getElementById('holdDetailBackdrop'))return; document.getElementById('holdDetailBackdrop').classList.remove('show'); }
-function closeSubModal(e){ if(e&&e.target!==document.getElementById('subBackdrop'))return; document.getElementById('subBackdrop').classList.remove('show'); }
+function closeSubModal(e){
+  if(e&&e.target!==document.getElementById('subBackdrop'))return;
+  document.getElementById('subBackdrop').classList.remove('show');
+  // 벽에서 홀드 조정 중에 닫으면 조정 상태가 남아 다음 벽에서 탭이 안 먹던 문제 (12/31 점검) - 닫을 때 초기화
+  INSTALL_PENDING_HOLD = null;
+  ADJUSTING_INSTALL = null;
+}
 
 let CURRENT_WALL_FLOOR = null;
 let INSTALL_PENDING_HOLD = null; // 설치 대기 중인 홀드 (선택 후 벽 클릭 대기)
@@ -1413,7 +1402,7 @@ function renderWallMarkers(floor){
     const w = i.width || i.size || 9;
     const h = i.height || i.size || 9;
     const rot = i.rotation || 0;
-    return `<img class="wall-install-marker" data-idx="${idx}" src="${HOLD_ICONS[i.icon]}" alt="${i.name}" title="${i.name}" style="left:${i.left}%;top:${i.top}%;width:${w}%;height:${h}%;transform:translate(-50%,-50%) rotate(${rot}deg)">`;
+    return `<img class="wall-install-marker" data-idx="${idx}" src="${HOLD_ICONS[i.icon]}" alt="${esc(i.name)}" title="${esc(i.name)}" style="left:${i.left}%;top:${i.top}%;width:${w}%;height:${h}%;transform:translate(-50%,-50%) rotate(${rot}deg)">`;
   }).join('');
 }
 
@@ -1421,25 +1410,44 @@ function renderInstallsList(floor){
   const installs = floor.installs||[];
   return installs.length
     ? installs.map((i,idx)=>{
-        const editable = i.installer==='나' && i.left!=null && i.top!=null;
+        const editable = amLeader(CURRENT_GYM) && i.left!=null && i.top!=null; // 설치·수정은 반장만
         const cls = editable ? 'wall-install-item wall-install-item--editable' : 'wall-install-item';
         const click = editable ? `onclick="openEditInstall(${idx})"` : '';
         const editHint = editable ? `<div class="px wall-install-edit-hint">탭해서 수정 ›</div>` : '';
-        return `<div class="${cls}" ${click}><img class="wall-install-icon" src="${HOLD_ICONS[i.icon]}" alt="${i.name}"><div style="flex:1"><div class="px wall-install-name">${i.name}</div><div class="px wall-install-meta">${i.installer} · ${i.time} 설치</div></div>${editHint}</div>`;
+        return `<div class="${cls}" ${click}><img class="wall-install-icon" src="${HOLD_ICONS[i.icon]}" alt="${esc(i.name)}"><div style="flex:1"><div class="px wall-install-name">${esc(i.name)}</div><div class="px wall-install-meta">${esc(i.installer)} · ${esc(i.time)} 설치</div></div>${editHint}</div>`;
       }).join('')
-    : `<div class="px" style="text-align:center;color:#bbb;font-size:11px;padding:16px 0">아직 설치된 홀드가 없어요</div>`;
+    : `<div class="px" style="text-align:center;color:#bbb;font-size:12px;padding:16px 0">아직 설치된 홀드가 없어요</div>`;
+}
+
+// 벽 아래 버튼 영역: 반장 = 암장 보관함 홀드 설치 / 모두 = 내 가방 홀드를 이 암장 보관함에 보내기
+function wallHintText(){
+  const g = CURRENT_GYM;
+  if(amLeader(g)) return (g.holdBox||[]).length ? '아래 버튼으로 보관함 홀드를 골라 벽에 탭해서 설치해보세요' : '보관함에 홀드가 생기면 여기에 설치할 수 있어요';
+  return '홀드 설치는 반장이 해요. 내가 주운 홀드는 아래에서 보관함으로 보낼 수 있어요';
+}
+function renderWallActions(){
+  const g = CURRENT_GYM;
+  const box = g.holdBox||[];
+  const bag = USER.holds||[];
+  const leader = amLeader(g);
+  let html = `<div class="px wall-box-note">암장 보관함 ${box.length}개${leader ? '' : ' · 반장이 벽에 설치해요'}</div>`;
+  if(leader && box.length) html += `<button class="px wall-install-btn" id="wallInstallBtn" onclick="openHoldPicker('install')">보관함 홀드 설치하기 (${box.length})</button>`;
+  if(bag.length) html += `<button class="px wall-install-btn" id="wallSendBtn" onclick="openHoldPicker('send')">내 가방 홀드 보내기 (${bag.length})</button>`;
+  return html;
+}
+function refreshWallActions(){
+  const el = document.getElementById('wallActions');
+  if(el) el.innerHTML = renderWallActions();
+  const hint = document.getElementById('wallDetailHint');
+  if(hint) hint.textContent = wallHintText();
 }
 
 function openWallPlan(floor){
   CURRENT_WALL_FLOOR = floor;
   INSTALL_PENDING_HOLD = null;
+  ADJUSTING_INSTALL = null; // 이전 벽에서 남은 조정 상태 초기화
   const detailImg = WALL_DETAIL[floor.wallType] || WALL_DETAIL.flat;
-  const myHolds = USER.holds||[];
-  const installBtnHtml = myHolds.length
-    ? `<button class="px wall-install-btn" id="wallInstallBtn" onclick="openHoldPicker()">보유한 홀드 설치하기 (${myHolds.length})</button>`
-    : '';
-  const wallCanvas = `<div class="wall-detail-wrap" id="wallDetailWrap" onclick="handleWallTap(event)"><img class="wall-detail-img" id="wallDetailImg" src="${detailImg}" alt="클라이밍 벽 디테일">${renderWallMarkers(floor)}<div class="wall-detail-hint px" id="wallDetailHint">${myHolds.length ? '아래 버튼으로 보유 홀드를 골라 벽에 탭해서 설치해보세요' : '획득한 홀드를 여기에 설치할 수 있어요'}</div></div>`;
-  const installs = floor.installs||[];
+  const wallCanvas = `<div class="wall-detail-wrap" id="wallDetailWrap" onclick="handleWallTap(event)"><img class="wall-detail-img" id="wallDetailImg" src="${detailImg}" alt="클라이밍 벽 디테일">${renderWallMarkers(floor)}<div class="wall-detail-hint px" id="wallDetailHint">${esc(wallHintText())}</div></div>`;
   const installsHtml = renderInstallsList(floor);
 
   openSubModal(`🧗 ${floor.label} 벽`,`
@@ -1448,7 +1456,7 @@ function openWallPlan(floor){
       <div class="wall-modal-page">
         ${wallCanvas}
         <div style="padding:14px">
-          ${installBtnHtml}
+          <div id="wallActions">${renderWallActions()}</div>
           <div class="px-title feed-section-title" style="margin-bottom:10px">누가 어떤 홀드를 설치했나요</div>
           <div class="item-list" id="wallInstallsList">${installsHtml}</div>
           <button class="px wall-share-btn" onclick="shareWall('${floor.label}', event)">루트 자랑하기(이미지 저장)</button>
@@ -1463,11 +1471,11 @@ function openWallPlan(floor){
   const board=document.createElement('div'); board.className='board-thread'; board.style.padding='14px';
   const renderThreadList=()=>floor.notes.slice(0,10).map(n=>{
     n.id = n.id || ('n'+Math.random().toString(36).slice(2));
-    const delBtn = IS_ADMIN ? `<button class="board-thread-icon-btn" title="제거" onclick="adminDeleteNote('${n.id}')"><img src="${ICON_DELETE}" alt="제거"></button>` : '';
+    const delBtn = amLeader(CURRENT_GYM) ? `<button class="board-thread-icon-btn" title="제거" onclick="adminDeleteNote('${n.id}')"><img src="${ICON_DELETE}" alt="제거"></button>` : '';
     return `<div class="board-thread-item" data-id="${n.id}">
       <div class="board-thread-item-main">
-        <div class="px board-thread-text">${n.text}</div>
-        <div class="px board-thread-meta">${n.author} · ${n.time}</div>
+        <div class="px board-thread-text">${esc(n.text)}</div>
+        <div class="px board-thread-meta">${esc(n.author)} · ${esc(n.time)}</div>
       </div>
       <div class="board-thread-item-actions">
         <button class="board-thread-icon-btn" title="신고" onclick="openReportModal('${n.id}')"><img src="${ICON_REPORT}" alt="신고"></button>
@@ -1496,7 +1504,7 @@ function openWallPlan(floor){
   });
   boardPage.appendChild(board);
 
-  // 신고/관리자 제거 버튼에서 현재 층의 게시판 목록을 다시 그릴 수 있도록 전역에서 접근 가능하게 저장
+  // 신고/반장 제거 버튼에서 현재 층의 게시판 목록을 다시 그릴 수 있도록 전역에서 접근 가능하게 저장
   CURRENT_BOARD_FLOOR = floor;
   CURRENT_BOARD_RENDER = renderThreadList;
   CURRENT_BOARD_LIST_EL = listEl;
@@ -1517,24 +1525,44 @@ function openWallPlan(floor){
   });
 }
 
-function openHoldPicker(){
-  const myHolds = USER.holds||[];
-  if(!myHolds.length) return;
+function openHoldPicker(mode){
+  const g = CURRENT_GYM;
+  const list = mode==='install' ? (g.holdBox||[]) : (USER.holds||[]);
+  if(!list.length) return;
+  if(mode==='install' && !amLeader(g)) return;
   const existing = document.getElementById('holdPickerPop');
-  if(existing){ existing.remove(); return; }
+  if(existing){ const same = existing.dataset.mode===mode; existing.remove(); if(same) return; }
   const pop = document.createElement('div');
   pop.className = 'hold-picker-pop';
   pop.id = 'holdPickerPop';
-  pop.innerHTML = myHolds.map((h,hi)=>`
-    <div class="hold-picker-item" onclick="selectHoldToInstall(${hi})">
-      <img class="hold-picker-icon" src="${HOLD_ICONS[h.icon]}" alt="${h.name}">
-      <div class="px hold-picker-name">${h.name}</div>
+  pop.dataset.mode = mode;
+  const action = mode==='install' ? 'selectHoldToInstall' : 'sendHoldToGym';
+  pop.innerHTML = list.map((h,hi)=>`
+    <div class="hold-picker-item" onclick="${action}(${hi})">
+      <img class="hold-picker-icon" src="${HOLD_ICONS[h.icon]}" alt="${esc(h.name)}">
+      <div class="px hold-picker-name">${esc(h.name)}</div>
     </div>`).join('');
-  const btn = document.getElementById('wallInstallBtn');
+  const btn = document.getElementById(mode==='install' ? 'wallInstallBtn' : 'wallSendBtn');
   btn.insertAdjacentElement('afterend', pop);
 }
-function selectHoldToInstall(i){
+// 내 가방 홀드 → 이 암장 보관함 (반장이 설치)
+// TODO(P9): 서버에 보내기 기록 저장
+function sendHoldToGym(i){
+  const g = CURRENT_GYM;
   const h = (USER.holds||[])[i];
+  if(!h) return;
+  USER.holds.splice(i, 1);
+  if(!g.holdBox) g.holdBox = [];
+  g.holdBox.push({icon:h.icon, name:h.name, from:'나'});
+  const pop = document.getElementById('holdPickerPop');
+  if(pop) pop.remove();
+  refreshWallActions();
+  toast2(amLeader(g) ? `${h.name}을(를) 보관함에 넣었어요` : `${h.name}을(를) ${g.name} 보관함에 보냈어요`);
+}
+function selectHoldToInstall(i){
+  const g = CURRENT_GYM;
+  if(!amLeader(g)) return;
+  const h = (g.holdBox||[])[i];
   if(!h) return;
   INSTALL_PENDING_HOLD = {index:i, hold:h};
   const pop = document.getElementById('holdPickerPop');
@@ -1747,8 +1775,7 @@ function cancelInstallAdjust(){
     wrap.querySelectorAll('.wall-install-marker').forEach(m=>{ m.style.display=''; });
   }
   const hint = document.getElementById('wallDetailHint');
-  const holdsLeft = (USER.holds||[]).length;
-  if(hint) hint.textContent = holdsLeft ? '아래 버튼으로 보유 홀드를 골라 벽에 탭해서 설치해보세요' : '획득한 홀드를 여기에 설치할 수 있어요';
+  if(hint) hint.textContent = wallHintText();
 }
 function confirmInstallAdjust(){
   if(!ADJUSTING_INSTALL) return;
@@ -1761,7 +1788,7 @@ function confirmInstallAdjust(){
     Object.assign(inst, {left, top, width, height, rotation:rotation||0});
   } else {
     floor.installs.unshift({icon:hold.icon, name:hold.name, installer:'나', time:'방금', left, top, width, height, rotation:rotation||0});
-    USER.holds.splice(index, 1);
+    CURRENT_GYM.holdBox.splice(index, 1);
   }
   const marker = document.getElementById('wallInstallPreview');
   if(marker) marker.remove();
@@ -1773,15 +1800,7 @@ function confirmInstallAdjust(){
   wrap.querySelectorAll('.wall-install-marker').forEach(m=>m.remove());
   wrap.insertAdjacentHTML('beforeend', renderWallMarkers(floor));
   document.getElementById('wallInstallsList').innerHTML = renderInstallsList(floor);
-  const hint = document.getElementById('wallDetailHint');
-  const installBtn = document.getElementById('wallInstallBtn');
-  if(USER.holds.length){
-    if(hint) hint.textContent = '아래 버튼으로 보유 홀드를 골라 벽에 탭해서 설치해보세요';
-    if(installBtn) installBtn.textContent = `보유한 홀드 설치하기 (${USER.holds.length})`;
-  } else {
-    if(hint) hint.textContent = '획득한 홀드를 여기에 설치할 수 있어요';
-    if(installBtn) installBtn.remove();
-  }
+  refreshWallActions();
   toast2(editIndex!=null ? `✏️ ${hold.name} 위치를 수정했어요!` : `🪨 ${hold.name}을(를) ${floor.label}에 설치했어요!`);
 }
 
@@ -1839,22 +1858,64 @@ function shareWall(label, evt){
 }
 function openChalkInfo(g){
   const logs = g.floors.flatMap(f=>f.chalkLog||[]);
-  const remain = Math.max(g.chalkGoal - g.chalkPool, 0);
-  const isMaxLevel = !GYM_BUILDING_IMG[g.level+1];
+  const nextAt = nextLevelThreshold(g);
+  const remain = nextAt==null ? 0 : Math.max(nextAt - g.chalkTotal, 0);
+  const isMaxLevel = nextAt==null;
   const nextLevelImg = GYM_BUILDING_IMG[g.level+1] || GYM_BUILDING_IMG[g.level] || GYM_BUILDING_IMG[1];
   const goalText = isMaxLevel
-    ? '쵸크를 더 채우고<br>다음 단계를 기대해주세요!'
-    : (remain>0 ? `${remain}꼬집 더 채우고<br>암장을 한 층 더 올려보세요!` : '🎉 목표 꼬집을 다 채웠어요!<br>곧 새 층이 열려요');
-  const infoHtml = `<div class="chalk-info-box px"><img class="chalk-info-preview" src="${nextLevelImg}" alt="다음 층 암장"><div>${goalText}</div></div>`;
+    ? `가장 높은 ${g.level}층 암장이에요!`
+    : `누적 ${nextAt}꼬집이 되면<br>${g.level+1}층이 열려요 (${remain}꼬집 남음)`;
+  const leader = amLeader(g);
+  const infoHtml = `<div class="chalk-info-box px"><img class="chalk-info-preview" src="${nextLevelImg}" alt="다음 층 암장"><div>${goalText}</div></div>
+    <div class="chalk-info-box px" style="margin-top:8px;justify-content:space-between"><div>홀드 살 수 있는 잔액<br><span style="font-size:14px">${g.chalkBalance}꼬집</span></div>${leader ? `<button class="chalk-donate-btn px" onclick="openHoldShop('${g.id}')">홀드 사기</button>` : ''}</div>
+    <div class="px" style="font-size:10px;color:#888;margin-top:6px;line-height:1.5">기부한 꼬집은 층 올리기(누적)와 반장의 홀드 구매(잔액, 1개 ${HOLD_PRICE}꼬집)에 같이 쓰여요</div>`;
   const logHtml = logs.length
     ? `<div class="chalk-log">${logs.map(l=>{
         const stageIdx = Math.min((l.stage||1)-1, 4);
-        return `<div class="chalk-log-item"><img class="chalk-log-avatar" src="${NABI_FRONT[stageIdx]}" alt="${l.name}"><div><div class="chalk-log-name">${l.name}</div><div class="px chalk-log-detail">${l.time} 기부</div></div><div class="chalk-log-amt">+${l.amt}꼬집</div></div>`;
+        return `<div class="chalk-log-item"><img class="chalk-log-avatar" src="${NABI_FRONT[stageIdx]}" alt="${esc(l.name)}"><div><div class="chalk-log-name">${esc(l.name)}</div><div class="px chalk-log-detail">${esc(l.time)} 기부</div></div><div class="chalk-log-amt">+${l.amt}꼬집</div></div>`;
       }).join('')}</div>`
-    : `<div class="px" style="text-align:center;color:#bbb;font-size:11px;padding:16px 0">아직 쵸크 기록이 없어요</div>`;
+    : `<div class="px" style="text-align:center;color:#bbb;font-size:12px;padding:16px 0">아직 쵸크 기록이 없어요</div>`;
   openSubModal('암장 쵸크 대시보드', `<div style="padding:14px">${infoHtml}<div class="px-title feed-section-title" style="margin:14px 0 10px">기부 내역</div>${logHtml}</div>`);
   setSubModalHeaderButton('쵸크 기부하기', () => openChalkDonateModal(g.id));
 }
+
+// ── 반장 홀드 사기 (화면만 먼저, 12/31 결정) ───────────────────────
+// TODO(P9): 서버가 암장 잔액에서 차감하고 보관함에 넣음. 지금은 화면 목업 값만 바뀜
+const HOLD_SHOP_ITEMS = [
+  {icon:'red',name:'레드 크림프'},{icon:'orange',name:'오렌지 포켓'},{icon:'yellow',name:'옐로 트라이앵글'},{icon:'green',name:'그린 저그'},
+  {icon:'teal',name:'민트 포켓'},{icon:'blue',name:'블루 크림프'},{icon:'purple',name:'퍼플 저그'},{icon:'pink',name:'핑크 저그'},
+  {icon:'white',name:'화이트 크림프'},{icon:'gray',name:'그레이 저그'},{icon:'black',name:'블랙 크림프'},
+];
+function openHoldShop(gymId){
+  const g = USER.gyms.find(x=>x.id===gymId);
+  if(!g || !amLeader(g)) return;
+  const canBuy = g.chalkBalance >= HOLD_PRICE;
+  openMiniModal(`
+    <div class="px mini-modal-title">홀드 사기</div>
+    <div class="px mini-modal-sub">암장 잔액으로 사서 보관함에 넣어요</div>
+    <div class="px hold-shop-balance">잔액 ${g.chalkBalance}꼬집 · 보관함 ${(g.holdBox||[]).length}개</div>
+    <div class="hold-shop-grid">${HOLD_SHOP_ITEMS.map((h,i)=>`
+      <div class="hold-shop-item${canBuy?'':' disabled'}" onclick="buyHold('${g.id}',${i})">
+        <img src="${HOLD_ICONS[h.icon]}" alt="${esc(h.name)}">
+        <div class="px hold-shop-price">${HOLD_PRICE}꼬집</div>
+      </div>`).join('')}</div>
+    ${canBuy ? '' : `<div class="px settings-field-error" style="text-align:center">잔액이 ${HOLD_PRICE}꼬집보다 적어요</div>`}
+    <button class="px mini-modal-cancel" onclick="closeMiniModal()">닫기</button>
+  `);
+}
+function buyHold(gymId, i){
+  const g = USER.gyms.find(x=>x.id===gymId);
+  const h = HOLD_SHOP_ITEMS[i];
+  if(!g || !h || !amLeader(g)) return;
+  if(g.chalkBalance < HOLD_PRICE){ toast2(`잔액이 ${HOLD_PRICE}꼬집보다 적어요`); return; }
+  g.chalkBalance -= HOLD_PRICE;
+  if(!g.holdBox) g.holdBox = [];
+  g.holdBox.push({icon:h.icon, name:h.name});
+  toast2(`${h.name}을(를) 보관함에 넣었어요 (-${HOLD_PRICE}꼬집)`);
+  openHoldShop(gymId);
+  if(document.getElementById('subBackdrop').classList.contains('show') && document.getElementById('subTitle').textContent==='암장 쵸크 대시보드') openChalkInfo(g);
+}
+
 function openChalkDonateModal(gymId){
   openMiniModal(`
     <div class="px mini-modal-title">쵸크 기부하기</div>
@@ -1867,6 +1928,18 @@ function openChalkDonateModal(gymId){
   input.focus();
   input.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.isComposing && e.keyCode!==229){ e.preventDefault(); submitChalkDonate(gymId); } });
 }
+// 누적이 기준값을 넘으면 레벨 +1, 맨 위에 새 층(벽) 추가. 한 번에 여러 단계도 넘을 수 있음
+function applyGymLevelUps(g){
+  const opened = [];
+  while(g.level < GYM_MAX_LEVEL && g.chalkTotal >= GYM_LEVEL_THRESHOLDS[g.level]){
+    g.level += 1;
+    const label = `${g.level}F`;
+    const baseWall = (g.floors[g.floors.length-1]||{}).wallType || 'flat';
+    g.floors.unshift({label, wallType:baseWall, routes:[], notes:[], items:[], installs:[]});
+    opened.push(label);
+  }
+  return opened;
+}
 function submitChalkDonate(gymId){
   const input = document.getElementById('chalkDonateInput');
   const amt = parseInt(input.value, 10);
@@ -1875,12 +1948,15 @@ function submitChalkDonate(gymId){
   const g = USER.gyms.find(x=>x.id===gymId);
   if(!g){ closeMiniModal(); return; }
   USER.chalkCount -= amt;
-  g.chalkPool += amt;
+  g.chalkTotal += amt;    // 층 올리기용 (줄지 않음)
+  g.chalkBalance += amt;  // 홀드 구매용 잔액
   const firstFloor = g.floors[g.floors.length-1] || g.floors[0];
   if(!firstFloor.chalkLog) firstFloor.chalkLog = [];
   firstFloor.chalkLog.unshift({name:'나', amt, time:'방금 전', stage:USER.nabiStage});
+  const opened = applyGymLevelUps(g);
   closeMiniModal();
-  toast2(`${g.name}에 ${amt}꼬집을 기부했어요!`);
+  toast2(opened.length ? `🎉 ${g.name}에 ${opened.join(', ')}이(가) 열렸어요!` : `${g.name}에 ${amt}꼬집을 기부했어요!`);
+  if(opened.length) init();
   if(CURRENT_GYM === g){
     const idx = USER.gyms.indexOf(g);
     openGym(idx);
@@ -1948,6 +2024,7 @@ function confirmDeleteFriend(friendId){
 }
 
 function openJoinGym(){
+  if(USER.gyms.length >= GYM_MAX_COUNT){ toast2(`암장은 최대 ${GYM_MAX_COUNT}곳까지 속할 수 있어요`); return; }
   openMiniModal(`
     <div class="px mini-modal-title">암장 가입</div>
     <div class="px mini-modal-sub">가입하려는 암장 코드를 입력해주세요</div>
@@ -1988,6 +2065,7 @@ function joinGymByCode(){
   if(!/^\d{6}$/.test(code)){ toast2('올바른 암장 코드를 입력해주세요 (숫자 6자리)'); return; }
   const found = USER.gyms.find(g=>g.inviteCode===code);
   if(found){ toast2(`이미 가입한 암장이에요 (${found.name})`); return; }
+  if(USER.gyms.length >= GYM_MAX_COUNT){ toast2(`암장은 최대 ${GYM_MAX_COUNT}곳까지 속할 수 있어요`); return; }
   toast2('해당 코드의 암장을 찾을 수 없어요. 새 암장이라면 아래에서 만들어보세요');
 }
 // 새 암장 만들기 - 이름과 벽 종류로 생성 (코드는 자동 발급되므로 불필요)
@@ -1997,18 +2075,21 @@ function createNewGym(){
   if(!name){ toast2('암장 이름을 입력해주세요'); return; }
   const already = USER.gyms.find(g=>g.name===name);
   if(already){ toast2(`이미 가입한 암장이에요 (${already.name})`); return; }
+  if(USER.gyms.length >= GYM_MAX_COUNT){ toast2(`암장은 최대 ${GYM_MAX_COUNT}곳까지 속할 수 있어요`); return; }
   const newCode = String(Math.floor(100000+Math.random()*900000));
   const selectedWall = document.querySelector('#walltypePicker .walltype-opt.active');
   const wallType = selectedWall ? selectedWall.getAttribute('data-type') : 'flat';
-  USER.gyms.push({
-    id:'g'+Date.now(), name, area:'', level:1, chalkPool:0, chalkGoal:400, groupTeeAcquired:false,
-    isPrimary:false, inviteCode:newCode, description:'',
+  const newGym = {
+    id:'g'+Date.now(), name, area:'', level:1, chalkTotal:0, chalkBalance:0, groupTeeAcquired:false,
+    isPrimary:false, inviteCode:newCode, description:'', holdBox:[],
     hotspot:{l:0,t:0,w:100,h:100},
-    floors:[{label:'1F', wallType, routes:[], notes:[], items:[]}],
+    floors:[{label:'1F', wallType, routes:[], notes:[], items:[], installs:[]}],
     members:[{id:'m1', name:'나', stage:USER.nabiStage, streak:0, isMe:true, isLeader:true, floor:'1F'}],
-  });
+  };
+  USER.gyms.push(newGym);
   closeMiniModal();
-  triggerGymCreateGift(name);
+  if(!USER.gymGiftReceived) triggerGymCreateGift(newGym); // 첫 암장 선물은 계정당 1번
+  else toast2(`${name}을(를) 만들었어요!`);
   init();
 }
 
@@ -2017,7 +2098,7 @@ function openAddFriend(){
     <div class="px mini-modal-title"> 친구 추가</div>
     <div class="px mini-modal-sub">친구 코드를 입력해주세요</div>
     <input type="text" class="mini-modal-input" id="addFriendInput" placeholder="친구 코드" maxlength="6" inputmode="numeric" pattern="[0-9]*">
-    <button class="px mini-modal-btn" onclick="addFriendToList()">추가하기</button>
+    <button class="px mini-modal-btn" onclick="addFriendToList()">친구 요청 보내기</button>
     <button class="px mini-modal-cancel" onclick="closeMiniModal()">취소</button>
   `);
   const input = document.getElementById('addFriendInput');
@@ -2040,20 +2121,22 @@ function addFriendToList(){
   const already = FRIENDS.find(f=>f.code===code);
   if(already){ toast2(`이미 친구예요 (${already.name})`); return; }
   const name = resolveFriendNameByCode(code);
-  FRIENDS.push({
-    id:'f'+Date.now(), code, name, accessory:null, level:1, streak:0, gymCount:0,
-    feed:[], holds:[],
-  });
+  if(isAlreadyFriend(name)){ toast2(`이미 친구예요 (${name})`); return; }
+  // 친구 코드도 바로 친구가 되지 않고, 상대가 수락해야 친구가 됨 (12/31 결정)
+  // TODO(P9): 서버에 요청 저장 → 상대 알림 → 수락 시 양쪽 친구 목록에 추가
   closeMiniModal();
-  toast2(`${name}와 친구가 됐어요!`);
-  init();
+  if(SENT_FRIEND_REQUESTS.has(name)){ toast2(`이미 ${name}에게 친구 요청을 보냈어요`); return; }
+  SENT_FRIEND_REQUESTS.add(name);
+  toast2(`${name}에게 친구 요청을 보냈어요. 수락하면 친구가 돼요`);
 }
 
 function isAlreadyFriend(name){
   return FRIENDS.some(f=>f.name===name);
 }
 const SENT_FRIEND_REQUESTS = new Set();
+let MEMBERS_GYM = null; // 지금 멤버 목록을 보고 있는 암장
 function openGymMembers(g){
+  MEMBERS_GYM = g;
   const members = g.members||[];
   if(!members.length){ toast2('아직 등록된 멤버가 없어요'); return; }
   const html = `<div class="item-list">${members.map(m=>{
@@ -2062,22 +2145,29 @@ function openGymMembers(g){
     const requestBtnHtml = !showRequestBtn ? '' : (
       SENT_FRIEND_REQUESTS.has(m.name)
         ? `<button class="gym-member-request-btn sent px" disabled>요청 완료</button>`
-        : `<button class="gym-member-request-btn px" onclick="sendFriendRequest('${m.name}', this)">친구 요청</button>`
+        : `<button class="gym-member-request-btn px" onclick="sendFriendRequest('${m.id}', this)">친구 요청</button>`
     );
     return `<div class="gym-member-item">
-      <img class="gym-member-avatar" src="${NABI_FRONT[stageIdx]}" alt="${m.name}">
+      <img class="gym-member-avatar" src="${NABI_FRONT[stageIdx]}" alt="${esc(m.name)}">
       <div style="flex:1">
-        <div class="px gym-member-name">${m.name}${m.isMe ? ' (나)' : ''}</div>
+        <div class="px gym-member-name">${esc(m.name)}${m.isMe ? ' (나)' : ''}${m.isLeader ? ' · 반장' : ''}</div>
         <div class="px gym-member-streak">🔥 연속 ${m.streak||0}일</div>
       </div>
       ${requestBtnHtml}
     </div>`;
   }).join('')}</div>`;
-  openSubModal(`👥 ${g.name} 크루`, html);
+  openSubModal(`👥 ${g.name} 암장 멤버`, html);
 }
 
 // ── 친구 요청 보내기 ──────────────────────────────────────────────
-function sendFriendRequest(name, btnEl){
+// 보낸 사람 화면에는 "보냈어요"만. "OO님이 친구 요청을 보냈습니다" 알림은 받는 사람에게 가야 함
+// (12/31 점검: 예전 코드는 이 알림을 보낸 사람 자신의 알림함·배너에 넣고 있었음)
+// TODO(P9): 서버에 요청 저장 → 받는 사람에게 알림(푸시 포함)
+function sendFriendRequest(memberId, btnEl){
+  const g = MEMBERS_GYM;
+  const m = (g && g.members||[]).find(x=>x.id===memberId);
+  if(!m) return;
+  const name = m.name;
   if(SENT_FRIEND_REQUESTS.has(name)) return;
   SENT_FRIEND_REQUESTS.add(name);
   if(btnEl){
@@ -2086,43 +2176,8 @@ function sendFriendRequest(name, btnEl){
     btnEl.classList.add('sent');
   }
   toast2(`${name}에게 친구 요청을 보냈어요`);
-  pushFriendRequestNotification(name);
-  notifyFriendRequestReceived(name);
 }
 
-// 알림 내역(메인 탭)에서 나중에 확인할 수 있도록 로컬에 알림 데이터 적재
-// (notification.html은 아직 이 데이터를 직접 읽어오도록 연동되어 있지 않음 - 추후 연동 시 이 스키마 그대로 사용하면 됨)
-function pushFriendRequestNotification(name){
-  try {
-    const key = 'chewrock_notifications';
-    const list = JSON.parse(localStorage.getItem(key) || '[]');
-    list.unshift({
-      id: Date.now(),
-      type: 'friend',
-      icon: '👋',
-      iconClass: 'friend',
-      msg: `<span>${name}</span>님이 친구 요청을 보냈습니다.`,
-      time: '방금 전',
-      unread: true
-    });
-    localStorage.setItem(key, JSON.stringify(list));
-  } catch(e) { /* localStorage 사용 불가 환경은 조용히 무시 */ }
-}
-
-// 요청받은 나비가 알림을 받는 상황을 시뮬레이션
-// - 앱을 사용 중이면(포그라운드) 상단 미니 배너로 표시
-// - 알림 권한이 허용되어 있으면 배너/앱 아이콘 알림(브라우저 Notification API)도 함께 표시
-function notifyFriendRequestReceived(name){
-  showTopBanner(`${name}님이 친구 요청을 보냈습니다.`);
-  if(!('Notification' in window)) return;
-  if(Notification.permission === 'granted'){
-    new Notification('Chew Rock', { body: `${name}님이 친구 요청을 보냈습니다.` });
-  } else if(Notification.permission !== 'denied'){
-    Notification.requestPermission().then(perm=>{
-      if(perm === 'granted') new Notification('Chew Rock', { body: `${name}님이 친구 요청을 보냈습니다.` });
-    });
-  }
-}
 function showTopBanner(msg){
   const banner = document.getElementById('topNotifBanner');
   if(!banner) return;
@@ -2137,14 +2192,17 @@ function hideTopBanner(){
 }
 
 function openItems(items){
-  openSubModal('📦 아이템함',`<div class="item-list">${items.map(it=>`<div class="item-item"><div class="item-icon-big">${it.icon}</div><div><div class="item-name">${it.name}</div><div class="px item-donor">${it.donor} · ${it.time} 기부</div></div><div class="px item-qty">x${it.qty}</div></div>`).join('')}</div>`);
+  const body = items.length
+    ? `<div class="item-list">${items.map(it=>`<div class="item-item"><div class="item-icon-big">${esc(it.icon)}</div><div><div class="item-name">${esc(it.name)}</div><div class="px item-donor">${esc(it.donor)} · ${esc(it.time)} 기부</div></div><div class="px item-qty">x${it.qty}</div></div>`).join('')}</div>`
+    : `<div class="px" style="text-align:center;color:#bbb;font-size:12px;padding:16px 0">아직 기부받은 아이템이 없어요</div>`;
+  openSubModal('📦 아이템함', body);
 }
 
 function toast2(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
 
 // 알림 내역(notification.html)에서 넘어온 딥링크 처리
 // ?open=gym&name=암장이름      -> 해당 암장 건물 클릭 화면
-// ?open=members&name=암장이름  -> 해당 암장 크루(멤버) 목록 화면
+// ?open=members&name=암장이름  -> 해당 암장 멤버 목록 화면
 // ?open=chalk&name=암장이름    -> 해당 암장 공동 쵸크 화면
 function handleNotificationDeepLink(){
   const params = new URLSearchParams(window.location.search);
